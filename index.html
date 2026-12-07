@@ -41,6 +41,7 @@ button.go:disabled{opacity:.6}
 #out{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px;min-height:56px}
 .dt{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.dt label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:4px}.dt input{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}.dt button.go{padding:8px 12px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .card{min-width:0}.sidea{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.sideb{border-color:var(--all);box-shadow:0 0 0 1px var(--all)}.big{font-size:clamp(1.6rem,7vw,2.6rem);font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0}.k{color:var(--mut);font-size:.72rem;margin-top:8px}.v{font-size:.92rem}#cmptxt ul{margin:0;padding-left:18px}#cmptxt li{margin:6px 0}
+.tabs{display:flex;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--bd);padding-bottom:10px}.tab{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pane[hidden]{display:none}
 .sum{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:12px;font-size:.95rem}
 </style>
 </head>
@@ -49,32 +50,43 @@ button.go:disabled{opacity:.6}
 <h1>🌍 Dünya Saati Kıyaslayıcı</h1>
 <p class="sub">Şehirleri seç, saatleri ve saat farklarını kıyasla, ortak çalışma saatlerini gör. Senin saat dilimin: <b id="me"></b></p>
 
-<h2>1) Şehirleri seç</h2>
+<h2>Şehirleri seç (2–6 tane)</h2>
 <div class="chips" id="chips"></div>
 
-<h2>2) Saatler</h2>
-<div class="dt"><label>Tarih <input type="date" id="dt"></label><label>Saat (senin saatinle) <input type="time" id="tm"></label><button class="go" id="live">Şimdiye dön</button><span class="meta" id="tlabel">Tarih seçmezsen saatler canlı akar.</span></div>
+<div class="tabs"><button class="tab on" data-t="1">⏱ Saatler</button><button class="tab" data-t="2">⚖️ Kıyasla</button><button class="tab" data-t="3">🤖 Yapay zekâ</button></div>
+<div class="pane" id="p1">
+<h2>Saatler</h2>
+<div class="dt"><label>Tarih <input type="date" id="dt"></label><label>Saat (senin saatinle) <input type="time" id="tm"></label><button class="go" id="live">Şimdiye dön</button><button class="go" id="apisync">API’den doğrula</button><span class="meta" id="apistat"></span><span class="meta" id="tlabel">Tarih seçmezsen saatler canlı akar.</span></div>
 <div class="grid" id="grid"></div>
 
-<h2>3) Ortak çalışma saatleri (09:00–18:00)</h2>
+<h2>Ortak çalışma saatleri (09:00–18:00)</h2>
 <div class="wrap"><table id="tbl"></table></div>
 <div class="legend"><span><i style="background:var(--work)"></i>Çalışma saati</span><span><i style="background:var(--off)"></i>Mesai dışı</span><span><i style="background:var(--all)"></i>Herkes mesaide</span></div>
 <div class="sum" id="sum"></div>
 
-<h2>4) Kıyasla: iki şehri yan yana koy</h2>
+</div>
+<div class="pane" id="p2" hidden>
+<h2>İki şehri yan yana kıyasla</h2>
 <div class="dt"><label>Şehir A (sol)<select id="ca"></select></label><label>Şehir B (sağ)<select id="cb"></select></label><button class="go" id="swap">⇄ Yer değiştir</button></div>
 <div class="cmp" id="cmp"></div>
 <div class="sum" id="cmptxt"></div>
-<h2>5) Yapay zekâya sor</h2>
+</div>
+<div class="pane" id="p3" hidden>
+<h2>Yapay zekâ asistanı (Claude API)</h2>
+<div class="dt"><label>Anthropic API anahtarı<input type="password" id="key" placeholder="sk-ant-..." autocomplete="off"></label><label>Model<input type="text" id="model" value="claude-sonnet-5-5"></label><button class="go" id="savekey">Kaydet</button><button class="go" id="delkey">Sil</button></div>
+<p class="meta">Anahtar sadece bu tarayıcıda (localStorage) saklanır, koda yazılmaz. Başkasıyla paylaştığın bir bilgisayarda kullanma.</p>
 <div class="ai">
 <select id="mode">
 <option value="meet">Ortak toplantı saati öner</option>
 <option value="culture">Şehirler arası kültürel ipuçları</option>
 <option value="now">Şu an her şehirde insanlar ne yapıyor?</option>
+<option value="free">Kendi sorum (aşağıya yaz)</option>
 </select>
+<input type="text" id="q" placeholder="Örn: Cuma 15:00 İstanbul toplantısı Tokyo için uygun mu?" style="flex:1;min-width:220px;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">
 <button class="go" id="ask">Sor</button>
 </div>
-<div id="out">Sonuç burada görünecek.</div>
+<div id="out">Önce API anahtarını gir, sonra sor.</div>
+</div>
 </main>
 
 <script>
@@ -85,8 +97,10 @@ var CITIES=[
 ["Seoul","Seul","🇰🇷","Asia/Seoul"],["Sydney","Sidney","🇦🇺","Australia/Sydney"],["New York","New York","🇺🇸","America/New_York"],
 ["Los Angeles","Los Angeles","🇺🇸","America/Los_Angeles"],["Mexico City","Mexico City","🇲🇽","America/Mexico_City"],["Sao Paulo","São Paulo","🇧🇷","America/Sao_Paulo"],["Johannesburg","Johannesburg","🇿🇦","Africa/Johannesburg"]
 ];
+var apiData={};
 var myTz="Europe/Istanbul";
 try{myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||myTz}catch(e){}
+if(!CITIES.some(function(c){return c[3]===myTz})){var nm=myTz.split("/").pop().replace(/_/g," ");CITIES.unshift([nm,nm,"📍",myTz])}
 var sel=["Europe/Istanbul","America/New_York","Asia/Tokyo"];
 if(sel.indexOf(myTz)<0&&CITIES.some(function(c){return c[3]===myTz})){sel[0]=myTz}
 var $=function(i){return document.getElementById(i)};
@@ -129,7 +143,9 @@ function renderClocks(){
     var m=document.createElement("div");m.className="meta";m.textContent=d+" · "+fmtOff(o);
     var f=document.createElement("div");f.className="meta";f.textContent=tz===myTz?"Referans saat":fmtDiff(o-base);
     var tg=document.createElement("span");tg.className="tag";tg.textContent=(day?"☀️ Gündüz":"🌙 Gece")+" · "+(work?"mesaide":"mesai dışı");
-    [a,b,m,f,tg].forEach(function(x){el.appendChild(x)});g.appendChild(el);
+    var parts=[a,b,m,f,tg];
+    if(apiData[tz]){var ap=document.createElement("div");ap.className="meta";var d0=apiData[tz];ap.textContent="🔗 API: "+d0.t+" (çekildiği an) · "+d0.off+" · "+d0.ab+" · yaz saati: "+(d0.dst?"evet":"hayır");parts.push(ap)}
+    parts.forEach(function(x){el.appendChild(x)});g.appendChild(el);
   });
 }
 function renderStrip(){
@@ -231,21 +247,60 @@ var PROMPTS={
  culture:"Bu şehirlerin saat dilimi ve çalışma kültürü farklarını (mesai saatleri, hafta sonu günleri, öğle arası, yaz saati uygulaması gibi) kısa ve pratik şekilde anlat.",
  now:"Şu anki yerel saatlere bakarak her şehirde insanların büyük olasılıkla ne yaptığını eğlenceli, tek cümleyle tahmin et."
 };
+async function apiSync(){
+  var st=$("apistat"),ok=0;st.textContent="API’den çekiliyor...";
+  await Promise.all(sel.map(async function(tz){
+    try{
+      var r=await fetch("https://worldtimeapi.org/api/timezone/"+tz);
+      if(!r.ok)throw new Error("http");
+      var j=await r.json();
+      apiData[tz]={off:j.utc_offset,ab:j.abbreviation,dst:j.dst,t:j.datetime.slice(11,19)};ok++;
+    }catch(e){}
+  }));
+  st.textContent=ok?ok+"/"+sel.length+" şehir API’den alındı.":"Saat API’sine ulaşılamadı, yerel hesap kullanılıyor.";
+  renderClocks();
+}
+$("apisync").onclick=apiSync;
+
+try{$("key").value=localStorage.getItem("ak")||"";$("model").value=localStorage.getItem("am")||$("model").value}catch(e){}
+$("savekey").onclick=function(){try{localStorage.setItem("ak",$("key").value.trim());localStorage.setItem("am",$("model").value.trim());$("out").textContent="Kaydedildi."}catch(e){$("out").textContent="Tarayıcı kaydetmeye izin vermedi."}};
+$("delkey").onclick=function(){try{localStorage.removeItem("ak")}catch(e){}$("key").value="";$("out").textContent="Anahtar silindi."};
+
+var PROMPTS={
+ meet:"Bu şehirler arasında bir online toplantı için en adil saati öner ve nedenini açıkla. Kimin için zor olduğunu da belirt.",
+ culture:"Bu şehirlerin saat dilimi ve çalışma kültürü farklarını (mesai saatleri, hafta sonu günleri, öğle arası, yaz saati uygulaması gibi) kısa ve pratik şekilde anlat.",
+ now:"Şu anki yerel saatlere bakarak her şehirde insanların büyük olasılıkla ne yaptığını eğlenceli, tek cümleyle tahmin et."
+};
+async function askClaude(prompt,key,model){
+  var r=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:model,max_tokens:700,messages:[{role:"user",content:prompt}]})
+  });
+  var j=await r.json();
+  if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+  return j.content.filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n");
+}
 $("ask").onclick=async function(){
-  var btn=$("ask"),out=$("out"),now=at();
+  var btn=$("ask"),out=$("out"),now=at(),key=$("key").value.trim(),model=$("model").value.trim()||"claude-sonnet-5-5";
+  if(!key){out.textContent="Önce Anthropic API anahtarını gir (console.anthropic.com).";return}
+  var mode=$("mode").value,task=mode==="free"?($("q").value.trim()||PROMPTS.meet):PROMPTS[mode];
   var lines=sel.map(function(tz){var c=info(tz);return c[1]+" ("+tz+"): "+new Intl.DateTimeFormat("tr-TR",{timeZone:tz,weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)+", "+fmtOff(offMin(tz,now))}).join("\n");
-  var prompt="Sen kısa ve net konuşan bir zaman dilimi asistanısın. Türkçe cevap ver, 150 kelimeyi geçme, markdown kullanma.\nKullanıcının saat dilimi: "+myTz+"\n"+(target?"Şehirler ve seçilen tarihteki yerel saatler (yaz saati uygulaması dahil):":"Şehirler ve şu anki yerel saatler:")+"\n"+lines+"\nGörev: "+PROMPTS[$("mode").value];
+  var hist="",dm=task.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
+  if(mode==="free"&&dm){var dt=new Date(Date.UTC(+dm[3],+dm[2]-1,+dm[1],12,0));if(!isNaN(dt.getTime())){hist="\nSorudaki tarihte ("+dm[0]+") gerçek UTC farkları (saat dilimi veritabanından): "+CITIES.map(function(c){return c[1]+" "+fmtOff(offMin(c[3],dt))}).join(", ")}}
+  var sys=mode==="free"?"Sen yardımsever bir asistansın. Kullanıcının sorusunu Türkçe, doğrudan ve net cevapla (en fazla 120 kelime, markdown yok). Soruda tam bir saat belirtilmemişse bunu kısaca söyle, o tarihteki UTC farkını ver ve örnek bir dönüşüm göster (örneğin UTC 12:00 iken orada saat kaç). Verilen gerçek UTC farklarına güven.":"Sen kısa ve net konuşan bir zaman dilimi asistanısın. Türkçe cevap ver, 150 kelimeyi geçme, markdown kullanma.";
+  var prompt=sys+"\nKullanıcının saat dilimi: "+myTz+"\n"+(target?"Şehirler ve seçilen tarihteki yerel saatler (yaz saati dahil):":"Şehirler ve şu anki yerel saatler:")+"\n"+lines+hist+"\n"+(mode==="free"?"Soru: ":"Görev: ")+task;
   btn.disabled=true;out.textContent="Düşünüyor...";
-  try{
-    var sample=await claude.use("sample");
-    if(!sample){out.textContent="Yapay zekâ bu görünümde kullanılamıyor.";btn.disabled=false;return}
-    var r=await sample(prompt,{cache:false,onText:function(x){out.textContent=x.text}});
-    out.textContent=r.text;
-  }catch(e){
-    out.textContent=(e&&e.code==="not_granted")?"Yapay zekâ izni verilmedi.":"Bir hata oluştu, biraz sonra tekrar dene.";
-  }
+  try{out.textContent=await askClaude(prompt,key,model)}
+  catch(e){out.textContent="Hata: "+e.message}
   btn.disabled=false;
 };
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x===b)});
+    for(var i=1;i<=3;i++)$("p"+i).hidden=(String(i)!==b.dataset.t);
+  };
+});
 </script>
 </body>
 </html>
