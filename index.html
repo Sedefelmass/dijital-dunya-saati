@@ -2,305 +2,644 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dünya Saati Kıyaslayıcı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Dünya Saati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--bd:#e2e0d8;--ac:#2f6fed;--work:#4caf7d;--off:#e9e7df;--all:#f5b63d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#1f2127;--tx:#ececea;--mut:#9a9aa0;--bd:#33363e;--ac:#6c9bff;--work:#3f9b6c;--off:#2a2d35;--all:#e0a52e}}
-:root[data-theme="dark"]{--bg:#15161a;--card:#1f2127;--tx:#ececea;--mut:#9a9aa0;--bd:#33363e;--ac:#6c9bff;--work:#3f9b6c;--off:#2a2d35;--all:#e0a52e}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:dark;--bg:#14110e;--card:rgba(24,20,16,.72);--tx:#efe6d2;--mut:#a89d88;--bd:rgba(201,169,110,.28);--ac:#c9a96e;--all:#e0a52e;--work:#4caf7d;--off:#2a2520}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
-main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.6rem;margin:0 0 4px}
-h2{font-size:1.05rem;margin:28px 0 10px}
-.sub{color:var(--mut);margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:.9rem}
-.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.card.base{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
-.city{font-weight:600}
-.time{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:600;margin:4px 0}
-.meta{color:var(--mut);font-size:.85rem}
-.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--off);margin-top:6px}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
-table{border-collapse:separate;border-spacing:2px;min-width:760px;width:100%}
-td.n{white-space:nowrap;font-size:.85rem;padding-right:8px;width:1%}
-td.c{height:24px;background:var(--off);border-radius:4px;text-align:center;font-size:.65rem;color:var(--mut)}
-td.c.w{background:var(--work);color:#fff}
-td.c.a{background:var(--all);color:#000;font-weight:700}
-th{font-size:.65rem;color:var(--mut);font-weight:400}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
-.ai{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,button.go{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+body{margin:0;background:transparent;color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-weight:400;line-height:1.45}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+[hidden]{display:none!important}
+.hero{text-align:center;margin-top:36px}
+.hero .logo{font-size:3.2rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:6px 0}
+.sub{color:var(--mut);margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:900px;margin:34px auto 0}
+.mbtn{font:inherit;color:var(--tx);text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:28px 24px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.mbtn:hover{transform:translateY(-3px);border-color:var(--ac)}
+.mbtn .ic{font-size:2.6rem}.mbtn b{font-size:1.5rem}.mbtn small{color:var(--mut);font-size:.95rem}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top h2{margin:0;font-size:1.7rem}
+.back{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.back:hover{border-color:var(--ac)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.clock{border:1px solid var(--bd);border-radius:22px;padding:22px;background:var(--card)}
+.am{background:linear-gradient(135deg,rgba(255,170,70,.22),var(--card))}
+.day{background:linear-gradient(135deg,rgba(70,160,255,.22),var(--card))}
+.eve{background:linear-gradient(135deg,rgba(255,90,120,.2),var(--card))}
+.night{background:linear-gradient(135deg,rgba(110,90,255,.24),var(--card))}
+.ctop{display:flex;align-items:center}
+.pill{background:var(--ac);color:#fff;border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:700;margin-right:10px}
+.cname{font-size:1.3rem;font-weight:700}
+.ccity{color:var(--mut);font-size:.9rem}
+.ctime{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0}
+.cpart{font-size:1.2rem;font-weight:600;margin-bottom:6px}
+.cmeta{color:var(--mut);font-size:.85rem}
+.dt{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.dt label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:4px}
+select,input,button.go{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
 button.go{background:var(--ac);color:#fff;border-color:var(--ac);cursor:pointer}
 button.go:disabled{opacity:.6}
+.meta{color:var(--mut);font-size:.85rem}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp .card{min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.sidea{border-color:var(--ac)!important;box-shadow:0 0 0 1px var(--ac)}
+.sideb{border-color:var(--all)!important;box-shadow:0 0 0 1px var(--all)}
+.city{font-weight:600}
+.big{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+.k{color:var(--mut);font-size:.72rem;margin-top:8px}.v{font-size:.92rem}
+.sum{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:14px}
+.sum ul{margin:6px 0 0;padding-left:18px}.sum li{margin:6px 0}
+.ai{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#q{flex:1;min-width:220px}
 #out{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px;min-height:56px}
-.dt{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.dt label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:4px}.dt input{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}.dt button.go{padding:8px 12px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .card{min-width:0}.sidea{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.sideb{border-color:var(--all);box-shadow:0 0 0 1px var(--all)}.big{font-size:clamp(1.6rem,7vw,2.6rem);font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0}.k{color:var(--mut);font-size:.72rem;margin-top:8px}.v{font-size:.92rem}#cmptxt ul{margin:0;padding-left:18px}#cmptxt li{margin:6px 0}
-.tabs{display:flex;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--bd);padding-bottom:10px}.tab{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pane[hidden]{display:none}
-.sum{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:12px;font-size:.95rem}
+
+/* Palm Coffee yazı tipleri */
+h1,h2,.mbtn b,.top h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.07em}
+h1{font-size:clamp(2.8rem,9vw,5rem);line-height:.95}
+.top h2{font-size:2.3rem}.mbtn b{font-size:2.1rem}
+.sub{font-size:1.05rem}
+.cname,.city{font-family:'Playfair Display',serif;font-weight:500}
+.ctime,.big{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.05em;font-size:clamp(3rem,7vw,4.2rem);line-height:1}
+.big{font-size:clamp(2.6rem,8vw,3.6rem)}
+.pill,.cpart,.k,.dt label,button.go{font-family:'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.cpart{font-weight:500;font-size:1.05rem}
+.k,.dt label{font-size:.72rem}
+button.go{font-weight:600;font-size:.85rem;letter-spacing:.2em}
+
+/* Açılış animasyonu */
+.intro-splash{position:fixed;inset:0;z-index:9999;background:#14110e url(arkaplan.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;animation:splashExit .6s ease-in-out 3.2s forwards;pointer-events:none}
+.intro-logo{width:min(150px,38vw);height:auto;opacity:0;transform:scale(.7);animation:logoAppear .9s cubic-bezier(.34,1.56,.64,1) .3s forwards;filter:drop-shadow(0 0 60px rgba(201,169,110,.25))}
+.intro-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,8vw,3.4rem);letter-spacing:.14em;color:#f0ead8;text-align:center;opacity:0;animation:taglineAppear .7s ease .8s forwards}
+.intro-line{width:0;height:1px;background:#c9a96e;animation:lineGrow .8s ease 1s forwards}
+.intro-tagline{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:.72rem;letter-spacing:.55em;text-transform:uppercase;color:#a89d88;opacity:0;animation:taglineAppear .7s ease 1.3s forwards}
+@keyframes logoAppear{to{opacity:1;transform:scale(1)}}
+@keyframes lineGrow{to{width:120px}}
+@keyframes taglineAppear{to{opacity:1}}
+@keyframes splashExit{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-100%)}}
+.page-content{animation:contentReveal .5s ease 3.4s both}
+@keyframes contentReveal{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro-splash{display:none}.page-content{animation:none}}
+/* Arka plan */
+html{background-color:#14110e}
+html::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,8,6,.3),rgba(10,8,6,.5)),url(arkaplan.jpg) center/cover no-repeat}
+.mbtn,.clock,.cmp .card,.sum,#out,.back,select,input{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+select option{background:#1a1510;color:#efe6d2}
+button.go,.pill{color:#1a1510}
+.langbtn{position:fixed;top:14px;right:14px;z-index:50;display:flex;padding:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:.18em;color:var(--mut)}
+.langbtn span{padding:8px 13px}
+.langbtn span.on{background:var(--ac);color:#1a1510;font-weight:600}
+.langbtn:hover{border-color:var(--ac)}
+.menu{max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mbtn{min-height:120px;justify-content:center}
+.ctop .starbtn,.ctop .rmbtn{margin-left:auto;background:none;border:1px solid var(--bd);color:var(--ac);border-radius:8px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 10px}
+.ctop .starbtn{font-size:1.4rem;border:none;padding:0 4px;line-height:1}
+.clock>.rmbtn{margin-top:10px;background:none;border:1px solid var(--bd);color:var(--ac);border-radius:8px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px}
+.dt label.chk{flex-direction:row;align-items:center;gap:8px;padding-bottom:10px}
+.dt label.chk input{width:auto}
+.alarm{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 20px;margin-bottom:12px;backdrop-filter:blur(6px)}
+.alarm.off{opacity:.55}
+.atime{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.05em;line-height:1}
+.acity{font-family:'Playfair Display',serif;font-size:1.05rem}
+.aright{display:flex;gap:8px}
+.alarm button.go{padding:7px 12px}
+#ring{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.75);display:grid;place-items:center}
+.ringbox{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ac);border-radius:22px;padding:34px 40px;text-align:center;max-width:90vw}
+.ringh{font-family:'Bebas Neue',sans-serif;font-size:3.4rem;letter-spacing:.14em;color:var(--ac)}
+#ring_t{font-size:1.4rem}#ring_l{margin:6px 0 18px;color:var(--mut)}
+.cdrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.cdbox{background:rgba(0,0,0,.28);border:1px solid var(--bd);border-radius:12px;text-align:center;padding:8px 2px}
+.cdnum{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1}
+.cdlbl{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cdone{display:none;color:var(--ac);font-weight:600;margin-bottom:6px}.done .cdone{display:block}
+.sunrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sunrow .k{margin-top:0}.sunrow .v{font-size:1.05rem}
+.sunbar{position:relative;height:8px;border-radius:4px;background:var(--off);margin:6px 0 10px}
+.sunday{position:absolute;top:0;bottom:0;background:var(--ac);border-radius:4px}
+.sunnow{position:absolute;top:-4px;width:2px;height:16px;background:#fff}
 </style>
 </head>
 <body>
-<main>
-<h1>🌍 Dünya Saati Kıyaslayıcı</h1>
-<p class="sub">Şehirleri seç, saatleri ve saat farklarını kıyasla, ortak çalışma saatlerini gör. Senin saat dilimin: <b id="me"></b></p>
-
-<h2>Şehirleri seç (2–6 tane)</h2>
-<div class="chips" id="chips"></div>
-
-<div class="tabs"><button class="tab on" data-t="1">⏱ Saatler</button><button class="tab" data-t="2">⚖️ Kıyasla</button><button class="tab" data-t="3">🤖 Yapay zekâ</button></div>
-<div class="pane" id="p1">
-<h2>Saatler</h2>
-<div class="dt"><label>Tarih <input type="date" id="dt"></label><label>Saat (senin saatinle) <input type="time" id="tm"></label><button class="go" id="live">Şimdiye dön</button><button class="go" id="apisync">API’den doğrula</button><span class="meta" id="apistat"></span><span class="meta" id="tlabel">Tarih seçmezsen saatler canlı akar.</span></div>
-<div class="grid" id="grid"></div>
-
-<h2>Ortak çalışma saatleri (09:00–18:00)</h2>
-<div class="wrap"><table id="tbl"></table></div>
-<div class="legend"><span><i style="background:var(--work)"></i>Çalışma saati</span><span><i style="background:var(--off)"></i>Mesai dışı</span><span><i style="background:var(--all)"></i>Herkes mesaide</span></div>
-<div class="sum" id="sum"></div>
-
+<div class="intro-splash" aria-hidden="true">
+  <svg class="intro-logo" viewBox="0 0 100 100" fill="none" stroke="#c9a96e" stroke-width="3" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M50 10v6M50 84v6M10 50h6M84 50h6" stroke-width="2.5"/><path d="M50 50V26M50 50l17 9" stroke-width="3.5"/><circle cx="50" cy="50" r="3" fill="#c9a96e"/></svg>
+  <div class="intro-title" data-tr="DİJİTAL DÜNYA SAATİ" data-en="DIGITAL WORLD CLOCK">DİJİTAL DÜNYA SAATİ</div>
+  <div class="intro-line"></div>
+  <span class="intro-tagline" data-tr="Zaman · Ülkeler · Yapay Zeka" data-en="Time · Countries · AI">Zaman · Ülkeler · Yapay Zeka</span>
 </div>
-<div class="pane" id="p2" hidden>
-<h2>İki şehri yan yana kıyasla</h2>
-<div class="dt"><label>Şehir A (sol)<select id="ca"></select></label><label>Şehir B (sağ)<select id="cb"></select></label><button class="go" id="swap">⇄ Yer değiştir</button></div>
-<div class="cmp" id="cmp"></div>
-<div class="sum" id="cmptxt"></div>
-</div>
-<div class="pane" id="p3" hidden>
-<h2>Yapay zekâ asistanı (Claude API)</h2>
-<div class="dt"><label>Anthropic API anahtarı<input type="password" id="key" placeholder="sk-ant-..." autocomplete="off"></label><label>Model<input type="text" id="model" value="claude-sonnet-5-5"></label><button class="go" id="savekey">Kaydet</button><button class="go" id="delkey">Sil</button></div>
-<p class="meta">Anahtar sadece bu tarayıcıda (localStorage) saklanır, koda yazılmaz. Başkasıyla paylaştığın bir bilgisayarda kullanma.</p>
-<div class="ai">
-<select id="mode">
-<option value="meet">Ortak toplantı saati öner</option>
-<option value="culture">Şehirler arası kültürel ipuçları</option>
-<option value="now">Şu an her şehirde insanlar ne yapıyor?</option>
-<option value="free">Kendi sorum (aşağıya yaz)</option>
-</select>
-<input type="text" id="q" placeholder="Örn: Cuma 15:00 İstanbul toplantısı Tokyo için uygun mu?" style="flex:1;min-width:220px;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">
-<button class="go" id="ask">Sor</button>
-</div>
-<div id="out">Önce API anahtarını gir, sonra sor.</div>
-</div>
+
+<button class="langbtn" id="langbtn" aria-label="Dili değiştir / Change language"><span data-l="tr" class="on">TR</span><span data-l="en">EN</span></button>
+
+<main class="page-content">
+
+<section id="menu">
+  <header class="hero"><h1 data-tr="Dijital Dünya Saati" data-en="Digital World Clock">Dijital Dünya Saati</h1><p class="sub" data-tr="Dünyanın saatlerini izleyin, iki ülkeyi kıyaslayın, yapay zekâya sorun." data-en="Watch the world’s clocks, compare two countries, ask the AI.">Dünyanın saatlerini izleyin, iki ülkeyi kıyaslayın, yapay zekâya sorun.</p></header>
+  <nav class="menu">
+    <button class="mbtn" data-go="saatler"><b data-tr="Saatler" data-en="Clocks">Saatler</b><small data-tr="18 ülkenin canlı saati" data-en="Live time in 18 countries">18 ülkenin canlı saati</small></button>
+    <button class="mbtn" data-go="kiyasla"><b data-tr="Kıyasla" data-en="Compare">Kıyasla</b><small data-tr="İki ülkeyi yan yana karşılaştır" data-en="Compare two countries side by side">İki ülkeyi yan yana karşılaştır</small></button>
+    <button class="mbtn" data-go="ai"><b data-tr="Yapay Zeka" data-en="AI Assistant">Yapay Zeka</b><small data-tr="Saatlerle ilgili soru sor" data-en="Ask questions about time zones">Saatlerle ilgili soru sor</small></button>
+    <button class="mbtn" data-go="alarm"><b data-tr="Alarm" data-en="Alarm">Alarm</b><small data-tr="Bir ülkenin saatine göre alarm kur" data-en="Set an alarm by a country’s time">Bir ülkenin saatine göre alarm kur</small></button>
+    <button class="mbtn" data-go="fav"><b data-tr="Favorilerim" data-en="Favorites">Favorilerim</b><small data-tr="Kendi ülke listeni kaydet" data-en="Save your own list of countries">Kendi ülke listeni kaydet</small></button>
+    <button class="mbtn" data-go="sun"><b data-tr="Gün Doğumu ve Batımı" data-en="Sunrise &amp; Sunset">Gün Doğumu ve Batımı</b><small data-tr="Güneşin doğuş ve batış saatleri" data-en="Daily sunrise and sunset times">Güneşin doğuş ve batış saatleri</small></button>
+    <button class="mbtn" data-go="count"><b data-tr="Geri Sayım" data-en="Countdown">Geri Sayım</b><small data-tr="Bir ana ne kadar kaldığını izle" data-en="Count down to any moment">Bir ana ne kadar kaldığını izle</small></button>
+  </nav>
+</section>
+
+<section id="saatler" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Saatler" data-en="Clocks">Saatler</h2></div>
+  <div class="bar"><button class="go" id="apisync" data-tr="API’den doğrula" data-en="Verify with API">API’den doğrula</button><span class="meta" id="apistat"></span></div>
+  <div class="clocks" id="clocks"></div>
+</section>
+
+<section id="kiyasla" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Kıyasla" data-en="Compare">Kıyasla</h2></div>
+  <div class="dt"><label><span data-tr="İlk ülke (sol)" data-en="First country (left)">İlk ülke (sol)</span><select id="ca"></select></label><label><span data-tr="İkinci ülke (sağ)" data-en="Second country (right)">İkinci ülke (sağ)</span><select id="cb"></select></label><button class="go" id="swap" data-tr="⇄ Yer değiştir" data-en="⇄ Swap">⇄ Yer değiştir</button></div>
+  <div class="dt"><label><span data-tr="Tarih (isteğe bağlı)" data-en="Date (optional)">Tarih (isteğe bağlı)</span><input type="date" id="dt"></label><label><span data-tr="Saat (senin saatinle)" data-en="Time (your time zone)">Saat (senin saatinle)</span><input type="time" id="tm"></label><button class="go" id="live" data-tr="Şimdiye dön" data-en="Back to now">Şimdiye dön</button><span class="meta" id="tlabel"></span></div>
+  <div class="cmp" id="cmp"></div>
+  <div class="sum" id="cmptxt"></div>
+</section>
+
+<section id="ai" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Yapay Zeka" data-en="AI Assistant">Yapay Zeka</h2></div>
+  <div class="dt"><label><span data-tr="Anthropic API anahtarı" data-en="Anthropic API key">Anthropic API anahtarı</span><input type="password" id="key" placeholder="sk-ant-..." autocomplete="off"></label><label><span>Model</span><input type="text" id="model" value="claude-sonnet-5-5"></label><button class="go" id="savekey" data-tr="Kaydet" data-en="Save">Kaydet</button><button class="go" id="delkey" data-tr="Sil" data-en="Delete">Sil</button></div>
+  <p class="meta" data-tr="Anahtar sadece bu tarayıcıda (localStorage) saklanır, koda yazılmaz. Başkasıyla paylaştığın bir bilgisayarda kullanma." data-en="The key is stored only in this browser (localStorage) and is never written into the code. Don’t use it on a shared computer.">Anahtar sadece bu tarayıcıda (localStorage) saklanır, koda yazılmaz. Başkasıyla paylaştığın bir bilgisayarda kullanma.</p>
+  <div class="ai">
+    <select id="mode">
+      <option value="meet" data-tr="Ortak toplantı saati öner" data-en="Suggest a shared meeting time">Ortak toplantı saati öner</option>
+      <option value="culture" data-tr="Ülkeler arası kültürel ipuçları" data-en="Cultural tips between countries">Ülkeler arası kültürel ipuçları</option>
+      <option value="now" data-tr="Şu an herkes ne yapıyor?" data-en="What is everyone doing right now?">Şu an herkes ne yapıyor?</option>
+      <option value="free" data-tr="Kendi sorum (yanına yaz)" data-en="My own question (type next to it)">Kendi sorum (yanına yaz)</option>
+    </select>
+    <input type="text" id="q" data-tr-ph="Örn: Cuma 15:00 İstanbul toplantısı Tokyo için uygun mu?" data-en-ph="e.g. Is a Friday 3 PM Istanbul meeting OK for Tokyo?">
+    <button class="go" id="ask" data-tr="Sor" data-en="Ask">Sor</button>
+  </div>
+  <div id="out" data-tr="Önce API anahtarını gir, sonra sor." data-en="Enter your API key first, then ask.">Önce API anahtarını gir, sonra sor.</div>
+</section>
+
+<section id="alarm" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Alarm" data-en="Alarm">Alarm</h2></div>
+  <div class="dt"><label><span data-tr="Ülke" data-en="Country">Ülke</span><select id="al_c"></select></label><label><span data-tr="Saat (o ülkenin saatiyle)" data-en="Time (in that country’s time)">Saat (o ülkenin saatiyle)</span><input type="time" id="al_t" value="09:00"></label><label><span data-tr="Not (isteğe bağlı)" data-en="Note (optional)">Not (isteğe bağlı)</span><input type="text" id="al_l" maxlength="40"></label><label class="chk"><input type="checkbox" id="al_d"><span data-tr="Her gün tekrarla" data-en="Repeat daily">Her gün tekrarla</span></label><button class="go" id="al_add" data-tr="Alarm ekle" data-en="Add alarm">Alarm ekle</button></div>
+  <p class="meta" data-tr="Alarm yalnızca bu sayfa (sekme) açıkken çalar; tarayıcıyı kapatırsan çalmaz. Telefonda sekme arka plandaysa gecikebilir." data-en="Alarms only ring while this page (tab) is open; they will not ring if you close the browser. On phones they may be delayed if the tab is in the background.">Alarm yalnızca bu sayfa (sekme) açıkken çalar; tarayıcıyı kapatırsan çalmaz. Telefonda sekme arka plandaysa gecikebilir.</p>
+  <div id="al_list"></div>
+</section>
+
+<section id="fav" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Favorilerim" data-en="Favorites">Favorilerim</h2></div>
+  <div class="dt"><label><span data-tr="Ülke ekle" data-en="Add a country">Ülke ekle</span><select id="fv_c"></select></label><button class="go" id="fv_add" data-tr="Favorilere ekle" data-en="Add to favorites">Favorilere ekle</button></div>
+  <p class="meta" data-tr="Saatler sayfasındaki ☆ simgesiyle de favori ekleyebilirsin. Liste bu tarayıcıda saklanır." data-en="You can also add favorites with the ☆ icon on the Clocks page. The list is saved in this browser.">Saatler sayfasındaki ☆ simgesiyle de favori ekleyebilirsin. Liste bu tarayıcıda saklanır.</p>
+  <div class="clocks" id="fv_grid"></div>
+</section>
+
+<section id="sun" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Gün Doğumu ve Batımı" data-en="Sunrise &amp; Sunset">Gün Doğumu ve Batımı</h2></div>
+  <div class="dt"><label><span data-tr="Tarih" data-en="Date">Tarih</span><input type="date" id="sn_d"></label><button class="go" id="sn_today" data-tr="Bugün" data-en="Today">Bugün</button><button class="go" id="sn_api" data-tr="API’den doğrula" data-en="Verify with API">API’den doğrula</button><span class="meta" id="sn_stat"></span></div>
+  <div class="clocks" id="sn_grid"></div>
+</section>
+
+<section id="count" hidden>
+  <div class="top"><button class="back" data-go="menu" aria-label="Menüye dön" data-tr-aria="Menüye dön" data-en-aria="Back to menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2 data-tr="Geri Sayım" data-en="Countdown">Geri Sayım</h2></div>
+  <div class="dt"><label><span data-tr="Ülke" data-en="Country">Ülke</span><select id="ct_c"></select></label><label><span data-tr="Başlık (isteğe bağlı)" data-en="Title (optional)">Başlık (isteğe bağlı)</span><input type="text" id="ct_l" maxlength="40"></label><label><span data-tr="Tarih" data-en="Date">Tarih</span><input type="date" id="ct_d"></label><label><span data-tr="Saat (o ülkenin saatiyle)" data-en="Time (in that country’s time)">Saat (o ülkenin saatiyle)</span><input type="time" id="ct_t" value="00:00"></label><button class="go" id="ct_add" data-tr="Geri sayım ekle" data-en="Add countdown">Geri sayım ekle</button><button class="go" id="ct_ny" data-tr="Yeni yıl geri sayımı" data-en="New Year countdown">Yeni yıl geri sayımı</button></div>
+  <p class="meta" id="ct_msg"></p>
+  <div class="clocks" id="ct_list"></div>
+</section>
+
 </main>
-
+<div id="ring" hidden><div class="ringbox"><div class="ringh" data-tr="ALARM" data-en="ALARM">ALARM</div><div id="ring_t"></div><div id="ring_l"></div><button class="go" id="ring_x" data-tr="Kapat" data-en="Dismiss">Kapat</button></div></div>
 <script>
+var apiData={},cur="menu",target=null,lang="tr",apiState=null;
+try{if(localStorage.getItem("lang")==="en")lang="en"}catch(e){}
+function T(tr,en){return lang==="en"?en:tr}
+function LC(){return lang==="en"?"en-US":"tr-TR"}
 var CITIES=[
-["Istanbul","İstanbul","🇹🇷","Europe/Istanbul"],["London","Londra","🇬🇧","Europe/London"],["Berlin","Berlin","🇩🇪","Europe/Berlin"],
-["Moscow","Moskova","🇷🇺","Europe/Moscow"],["Cairo","Kahire","🇪🇬","Africa/Cairo"],["Dubai","Dubai","🇦🇪","Asia/Dubai"],
-["Mumbai","Mumbai","🇮🇳","Asia/Kolkata"],["Singapore","Singapur","🇸🇬","Asia/Singapore"],["Tokyo","Tokyo","🇯🇵","Asia/Tokyo"],
-["Seoul","Seul","🇰🇷","Asia/Seoul"],["Sydney","Sidney","🇦🇺","Australia/Sydney"],["New York","New York","🇺🇸","America/New_York"],
-["Los Angeles","Los Angeles","🇺🇸","America/Los_Angeles"],["Mexico City","Mexico City","🇲🇽","America/Mexico_City"],["Sao Paulo","São Paulo","🇧🇷","America/Sao_Paulo"],["Johannesburg","Johannesburg","🇿🇦","Africa/Johannesburg"]
+["İstanbul","Türkiye","TR","Europe/Istanbul","Istanbul","Türkiye",41.01,28.98],["Londra","Birleşik Krallık","GB","Europe/London","London","United Kingdom",51.51,-0.13],["Berlin","Almanya","DE","Europe/Berlin","Berlin","Germany",52.52,13.40],
+["Paris","Fransa","FR","Europe/Paris","Paris","France",48.86,2.35],["Moskova","Rusya","RU","Europe/Moscow","Moscow","Russia",55.76,37.62],["Kahire","Mısır","EG","Africa/Cairo","Cairo","Egypt",30.04,31.24],
+["Dubai","BAE","AE","Asia/Dubai","Dubai","UAE",25.20,55.27],["Riyad","Suudi Arabistan","SA","Asia/Riyadh","Riyadh","Saudi Arabia",24.71,46.68],["Yeni Delhi","Hindistan","IN","Asia/Kolkata","New Delhi","India",28.61,77.21],
+["Pekin","Çin","CN","Asia/Shanghai","Beijing","China",39.90,116.41],["Tokyo","Japonya","JP","Asia/Tokyo","Tokyo","Japan",35.68,139.69],["Seul","Güney Kore","KR","Asia/Seoul","Seoul","South Korea",37.57,126.98],
+["Sidney","Avustralya","AU","Australia/Sydney","Sydney","Australia",-33.87,151.21],["New York","ABD","US","America/New_York","New York","USA",40.71,-74.01],["Toronto","Kanada","CA","America/Toronto","Toronto","Canada",43.65,-79.38],
+["Mexico City","Meksika","MX","America/Mexico_City","Mexico City","Mexico",19.43,-99.13],["São Paulo","Brezilya","BR","America/Sao_Paulo","São Paulo","Brazil",-23.55,-46.63],["Johannesburg","Güney Afrika","ZA","Africa/Johannesburg","Johannesburg","South Africa",-26.20,28.05]
 ];
-var apiData={};
 var myTz="Europe/Istanbul";
 try{myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||myTz}catch(e){}
-if(!CITIES.some(function(c){return c[3]===myTz})){var nm=myTz.split("/").pop().replace(/_/g," ");CITIES.unshift([nm,nm,"📍",myTz])}
-var sel=["Europe/Istanbul","America/New_York","Asia/Tokyo"];
-if(sel.indexOf(myTz)<0&&CITIES.some(function(c){return c[3]===myTz})){sel[0]=myTz}
+if(!CITIES.some(function(c){return c[3]===myTz})){var nm0=myTz.split("/").pop().replace(/_/g," ");CITIES.unshift([nm0,nm0,"•",myTz,nm0,nm0,null,null])}
 var $=function(i){return document.getElementById(i)};
-$("me").textContent=myTz;
-
+function cn(c){return lang==="en"?c[5]:c[1]}
+function ct(c){return lang==="en"?c[4]:c[0]}
+function pad(n){return String(n).padStart(2,"0")}
+function add(p,c,t){var e=document.createElement("div");e.className=c;e.textContent=t;p.appendChild(e);return e}
+function info(tz){return CITIES.filter(function(c){return c[3]===tz})[0]}
 function offMin(tz,d){
   var p={};
   new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(d).forEach(function(x){p[x.type]=+x.value});
   return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(d.getTime()/60000)*60000)/60000);
 }
-function info(tz){return CITIES.filter(function(c){return c[3]===tz})[0]}
-function fmtOff(m){var s=m<0?"-":"+",a=Math.abs(m);return "UTC"+s+Math.floor(a/60)+(a%60?":"+String(a%60).padStart(2,"0"):"")}
-function fmtDiff(m){if(m===0)return "Aynı saat";var a=Math.abs(m),h=Math.floor(a/60),mm=a%60;return (h?h+" sa":"")+(h&&mm?" ":"")+(mm?mm+" dk":"")+(m>0?" ileride":" geride")}
+function fmtOff(m){var s=m<0?"-":"+",a=Math.abs(m);return "UTC"+s+Math.floor(a/60)+(a%60?":"+pad(a%60):"")}
+function fmtDiff(m){
+  if(m===0)return T("Aynı saat","Same time");
+  var a=Math.abs(m),h=Math.floor(a/60),mm=a%60;
+  return (h?h+T(" sa"," h"):"")+(h&&mm?" ":"")+(mm?mm+T(" dk"," min"):"")+(m>0?T(" ileride"," ahead"):T(" geride"," behind"));
+}
+function loc(tz,now){var p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",weekday:"short"}).formatToParts(now).forEach(function(x){p[x.type]=x.value});return {h:+p.hour,m:+p.minute,s:+p.second,wd:p.weekday,day:Date.UTC(+p.year,p.month-1,+p.day)/86400000,off:offMin(tz,now)}}
+function pod(h){return h>=5&&h<12?[T("Sabah","Morning"),"🌅","am"]:h>=12&&h<17?[T("Gündüz","Daytime"),"☀️","day"]:h>=17&&h<21?[T("Akşam","Evening"),"🌆","eve"]:[T("Gece","Night"),"🌙","night"]}
+function dstr(tz,now){return new Intl.DateTimeFormat(LC(),{timeZone:tz,weekday:"long",day:"numeric",month:"long"}).format(now)}
+function wk(tz,wd){return tz==="Africa/Cairo"||tz==="Asia/Riyadh"?(wd==="Fri"||wd==="Sat"):(wd==="Sat"||wd==="Sun")}
+function isWork(tz,L){return !wk(tz,L.wd)&&L.h>=9&&L.h<18}
+function dstInfo(tz,now){var y=now.getUTCFullYear(),j=offMin(tz,new Date(Date.UTC(y,0,15))),l=offMin(tz,new Date(Date.UTC(y,6,15))),o=offMin(tz,now);return {has:j!==l,on:j!==l&&o>Math.min(j,l)}}
+function dstTxt(tz,now){var d=dstInfo(tz,now);return !d.has?T("Uygulanmıyor","Not observed"):d.on?T("Uygulanıyor (şu an yaz saatinde)","Observed (currently on summer time)"):T("Uygulanıyor (şu an kış saatinde)","Observed (currently on standard time)")}
+function hm(min){min=((min%1440)+1440)%1440;return pad(Math.floor(min/60))+":"+pad(min%60)}
+function at(){return target||new Date()}
 
-function renderChips(){
-  var box=$("chips");box.textContent="";
-  CITIES.forEach(function(c){
-    var b=document.createElement("button");b.className="chip"+(sel.indexOf(c[3])>=0?" on":"");
-    b.textContent=c[2]+" "+c[1];
-    b.onclick=function(){
-      var i=sel.indexOf(c[3]);
-      if(i>=0){if(sel.length>2)sel.splice(i,1)}else{if(sel.length<6)sel.push(c[3])}
-      renderChips();renderAll();
-    };
-    box.appendChild(b);
-  });
+/* Sayfalar */
+var pages=["menu","saatler","kiyasla","ai","alarm","fav","sun","count"];
+function show(n){
+  if(pages.indexOf(n)<0)n="menu";
+  pages.forEach(function(p){$(p).hidden=(p!==n)});
+  cur=n;
+  if(n==="saatler")renderClocks();
+  if(n==="kiyasla")renderCompare();
+  if(n==="alarm")renderAlarms();
+  if(n==="fav")renderFav();
+  if(n==="sun")renderSun();
+  if(n==="count")renderCounts();
+  window.scrollTo(0,0);
+}
+function go(n){if(location.hash.slice(1)===n)show(n);else location.hash=n}
+window.onhashchange=function(){show(location.hash.slice(1))};
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){go(b.dataset.go)}});
+
+/* Saatler */
+function lsGet(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var favs=lsGet("favs",[]);
+function toggleFav(tz){var i=favs.indexOf(tz);if(i>=0)favs.splice(i,1);else favs.push(tz);lsSet("favs",favs);if(cur==="saatler")renderClocks();renderFav()}
+function clockCard(c,now,base,mode){
+  var tz=c[3],L=loc(tz,now),P=pod(L.h),o=offMin(tz,now),el=document.createElement("div");
+  el.className="clock "+P[2];el.dataset.tz=tz;
+  var top=add(el,"ctop",""),pill=document.createElement("span");pill.className="pill";pill.textContent=c[2];top.appendChild(pill);
+  var nm=document.createElement("span");nm.className="cname";nm.textContent=cn(c);top.appendChild(nm);
+  var fb=document.createElement("button");fb.onclick=function(){toggleFav(tz)};
+  if(mode==="star"){var on=favs.indexOf(tz)>=0;fb.className="starbtn";fb.textContent=on?"★":"☆";fb.title=on?T("Favorilerden çıkar","Remove from favorites"):T("Favorilere ekle","Add to favorites");fb.setAttribute("aria-label",fb.title)}
+  else{fb.className="rmbtn";fb.textContent=T("Kaldır","Remove")}
+  top.appendChild(fb);
+  add(el,"ccity",ct(c));
+  add(el,"ctime",pad(L.h)+":"+pad(L.m)+":"+pad(L.s));
+  add(el,"cpart",P[1]+" "+P[0]);
+  add(el,"cmeta cdate",dstr(tz,now)+" · "+fmtOff(o));
+  add(el,"cmeta",tz===myTz?T("Senin saat dilimin","Your time zone"):fmtDiff(o-base)+T(" (sana göre)"," (vs. you)"));
+  var d0=apiData[tz];
+  if(d0)add(el,"cmeta","🔗 API: "+d0.t+" "+T("(çekildiği an)","(fetched at)")+" · "+d0.off+" · "+d0.ab+" · "+T("yaz saati: ","DST: ")+(d0.dst?T("evet","yes"):T("hayır","no")));
+  return el;
 }
 function renderClocks(){
-  var now=at(),base=offMin(myTz,now),g=$("grid");g.textContent="";
-  var list=sel.slice().sort(function(a,b){return offMin(a,now)-offMin(b,now)});
-  list.forEach(function(tz){
-    var c=info(tz),o=offMin(tz,now);
-    var t=new Intl.DateTimeFormat("tr-TR",{timeZone:tz,hour:"2-digit",minute:"2-digit",second:target?undefined:"2-digit",hourCycle:"h23"}).format(now);
-    var d=new Intl.DateTimeFormat("tr-TR",{timeZone:tz,weekday:"long",day:"numeric",month:"long"}).format(now);
-    var h=+new Intl.DateTimeFormat("en-US",{timeZone:tz,hour:"numeric",hourCycle:"h23"}).format(now);
-    var day=h>=6&&h<20,work=h>=9&&h<18;
-    var el=document.createElement("div");el.className="card"+(tz===myTz?" base":"");
-    var a=document.createElement("div");a.className="city";a.textContent=c[2]+" "+c[1]+(tz===myTz?" (sen)":"");
-    var b=document.createElement("div");b.className="time";b.textContent=t;
-    var m=document.createElement("div");m.className="meta";m.textContent=d+" · "+fmtOff(o);
-    var f=document.createElement("div");f.className="meta";f.textContent=tz===myTz?"Referans saat":fmtDiff(o-base);
-    var tg=document.createElement("span");tg.className="tag";tg.textContent=(day?"☀️ Gündüz":"🌙 Gece")+" · "+(work?"mesaide":"mesai dışı");
-    var parts=[a,b,m,f,tg];
-    if(apiData[tz]){var ap=document.createElement("div");ap.className="meta";var d0=apiData[tz];ap.textContent="🔗 API: "+d0.t+" (çekildiği an) · "+d0.off+" · "+d0.ab+" · yaz saati: "+(d0.dst?"evet":"hayır");parts.push(ap)}
-    parts.forEach(function(x){el.appendChild(x)});g.appendChild(el);
+  var now=new Date(),base=offMin(myTz,now),g=$("clocks");g.textContent="";
+  CITIES.forEach(function(c){g.appendChild(clockCard(c,now,base,"star"))});
+}
+function renderFav(){
+  var now=new Date(),base=offMin(myTz,now),g=$("fv_grid");g.textContent="";
+  var list=favs.map(info).filter(Boolean);
+  if(!list.length){add(g,"meta",T("Henüz favori ülke yok. Yukarıdan ekle ya da Saatler sayfasında ☆ simgesine bas.","No favorite countries yet. Add one above or press ☆ on the Clocks page."));return}
+  list.forEach(function(c){g.appendChild(clockCard(c,now,base,"remove"))});
+}
+function tickCards(box){
+  var now=new Date();
+  Array.prototype.forEach.call(box.querySelectorAll(".clock[data-tz]"),function(el){
+    var tz=el.dataset.tz,L=loc(tz,now),P=pod(L.h);
+    el.querySelector(".ctime").textContent=pad(L.h)+":"+pad(L.m)+":"+pad(L.s);
+    el.querySelector(".cpart").textContent=P[1]+" "+P[0];
+    el.className="clock "+P[2];
+    el.querySelector(".cdate").textContent=dstr(tz,now)+" · "+fmtOff(offMin(tz,now));
   });
 }
-function renderStrip(){
-  var now=at(),base=offMin(myTz,now),tbl=$("tbl");tbl.textContent="";
-  var hr=document.createElement("tr"),e0=document.createElement("th");hr.appendChild(e0);
-  for(var h=0;h<24;h++){var th=document.createElement("th");th.textContent=String(h).padStart(2,"0");hr.appendChild(th)}
-  tbl.appendChild(hr);
-  var all=[];for(var i=0;i<24;i++)all.push(true);
-  sel.forEach(function(tz){
-    var o=offMin(tz,now),tr=document.createElement("tr"),n=document.createElement("td");n.className="n";
-    var c=info(tz);n.textContent=c[2]+" "+c[1];tr.appendChild(n);
-    for(var h=0;h<24;h++){
-      var loc=Math.floor((((h*60-base+o)%1440)+1440)%1440/60),w=loc>=9&&loc<18;
-      if(!w)all[h]=false;
-      var td=document.createElement("td");td.className="c"+(w?" w":"");td.textContent=String(loc).padStart(2,"0");tr.appendChild(td);
-    }
-    tbl.appendChild(tr);
-  });
-  var tr=document.createElement("tr"),n=document.createElement("td");n.className="n";n.textContent="⭐ Ortak";tr.appendChild(n);
-  var hours=[];
-  for(var h=0;h<24;h++){var td=document.createElement("td");td.className="c"+(all[h]?" a":"");td.textContent=all[h]?"✓":"";tr.appendChild(td);if(all[h])hours.push(h)}
-  tbl.appendChild(tr);
-  $("sum").textContent=hours.length?("Herkesin mesaide olduğu saatler (senin saatinle): "+hours.map(function(h){return String(h).padStart(2,"0")+":00"}).join(", ")+"."):"Seçtiğin şehirlerin hepsinin aynı anda mesaide olduğu bir saat yok. Yapay zekâya sorarak en az kötü saati bulabilirsin.";
-  window.__common=hours;
+setInterval(function(){
+  if(cur==="saatler")tickCards($("clocks"));
+  if(cur==="fav")tickCards($("fv_grid"));
+  if(cur==="alarm")tickAlarms();
+  if(cur==="count")tickCounts();
+  checkAlarms();
+},1000);
+setInterval(function(){if(cur==="sun")renderSun()},60000);
+function renderApiStat(){
+  var st=$("apistat"),a=apiState;
+  if(!a)st.textContent=T("Saat, dakika ve saniye canlı akar. Sabah 05–12, gündüz 12–17, akşam 17–21, gece 21–05.","Hours, minutes and seconds update live. Morning 05–12, daytime 12–17, evening 17–21, night 21–05.");
+  else if(a.k==="load")st.textContent=T("API’den çekiliyor...","Fetching from the API...");
+  else if(a.k==="ok")st.textContent=T(a.n+"/"+a.t+" ülke API’den alındı.",a.n+"/"+a.t+" countries fetched from the API.");
+  else st.textContent=T("Saat API’sine ulaşılamadı, yerel hesap kullanılıyor.","Could not reach the time API, using local calculation.");
 }
-var target=null;
-function at(){return target||new Date()}
-function setTarget(){
-  var dv=$("dt").value,tv=$("tm").value||"12:00";
-  if(!dv){target=null;$("tlabel").textContent="Tarih seçmezsen saatler canlı akar."}
-  else{
-    var p=dv.split("-"),q=tv.split(":"),g=Date.UTC(+p[0],p[1]-1,+p[2],+q[0],+q[1]);
-    var t=g-offMin(myTz,new Date(g))*60000;t=g-offMin(myTz,new Date(t))*60000;target=new Date(t);
-    $("tlabel").textContent="Seçilen an: "+new Intl.DateTimeFormat("tr-TR",{timeZone:myTz,dateStyle:"full",timeStyle:"short"}).format(target)+" (yaz saati farkları dahil)";
-  }
-  renderAll();
-}
-function renderAll(){renderClocks();renderStrip();renderCompare()}
-function pad(n){return String(n).padStart(2,'0')}
-function add(p,c,t){var e=document.createElement('div');e.className=c;e.textContent=t;p.appendChild(e);return e}
-function loc(tz,now){var p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short'}).formatToParts(now).forEach(function(x){p[x.type]=x.value});return {h:+p.hour,m:+p.minute,wd:p.weekday,day:Date.UTC(+p.year,p.month-1,+p.day)/86400000,off:offMin(tz,now)}}
-function wk(tz,wd){return tz==='Africa/Cairo'?(wd==='Fri'||wd==='Sat'):(wd==='Sat'||wd==='Sun')}
-function isWork(tz,L){return !wk(tz,L.wd)&&L.h>=9&&L.h<18}
-function part(h){return h<6?'Gece':h<12?'Sabah':h<18?'Öğleden sonra':h<22?'Akşam':'Gece'}
-function dstInfo(tz,now){var y=now.getUTCFullYear(),j=offMin(tz,new Date(Date.UTC(y,0,15))),l=offMin(tz,new Date(Date.UTC(y,6,15))),o=offMin(tz,now);return {has:j!==l,on:j!==l&&o>Math.min(j,l)}}
-function dstTxt(tz,now){var d=dstInfo(tz,now);return !d.has?'Uygulanmıyor':d.on?'Uygulanıyor (şu an yaz saatinde)':'Uygulanıyor (şu an kış saatinde)'}
-function dstr(tz,now){return new Intl.DateTimeFormat('tr-TR',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(now)}
-function hm(min){min=((min%1440)+1440)%1440;return pad(Math.floor(min/60))+':'+pad(min%60)}
-function renderCompare(){
-  var sa=$('ca'),sb=$('cb');
-  if(!sa.options.length){
-    CITIES.forEach(function(c){[sa,sb].forEach(function(s){var o=document.createElement('option');o.value=c[3];o.textContent=c[2]+' '+c[1];s.appendChild(o)})});
-    sa.value=myTz;sb.value=sel.filter(function(t){return t!==myTz})[0]||'America/New_York';
-    sa.onchange=renderCompare;sb.onchange=renderCompare;
-    $('swap').onclick=function(){var t=sa.value;sa.value=sb.value;sb.value=t;renderCompare()};
-  }
-  var now=at(),A=sa.value,B=sb.value,box=$('cmp');box.textContent='';
-  var La=loc(A,now),Lb=loc(B,now),ca=info(A),cb=info(B),na=ca[1],nb=cb[1];
-  [[A,La,ca,'a'],[B,Lb,cb,'b']].forEach(function(z){
-    var tz=z[0],L=z[1],c=z[2],card=document.createElement('div');card.className='card side'+z[3];
-    add(card,'city',c[2]+' '+c[1]+(z[3]==='a'?' (A)':' (B)'));
-    add(card,'time big',pad(L.h)+':'+pad(L.m));
-    [['Tarih',dstr(tz,now)],['UTC farkı',fmtOff(L.off)],['Günün vakti',part(L.h)],['Mesai durumu',isWork(tz,L)?'Mesaide':(wk(tz,L.wd)?'Mesai dışı (hafta sonu)':'Mesai dışı')],['Hafta sonu mu?',wk(tz,L.wd)?'Evet':'Hayır, hafta içi'],['Yaz saati',dstTxt(tz,now)]].forEach(function(r){add(card,'k',r[0]);add(card,'v',r[1])});
-    box.appendChild(card);
-  });
-  var S=[],d=Lb.off-La.off,out=$('cmptxt');out.textContent='';
-  if(A===B){S.push('Aynı şehri seçtin. Kıyaslamak için B için farklı bir şehir seç.')}
-  else{
-    S.push(d===0?na+' ve '+nb+' aynı saat diliminde, saatler aynı.':nb+' şehri '+na+' şehrinden '+fmtDiff(d)+'. '+na+' saatiyle 12:00 olduğunda '+nb+' saatiyle '+hm(720+d)+' olur.');
-    var dd=Lb.day-La.day;
-    if(dd===0)S.push('İkisinde de takvim günü aynı: '+dstr(A,now)+'.');
-    else S.push((dd>0?nb:na)+' tarafında takvim bir gün ileride: '+na+' '+dstr(A,now)+', '+nb+' '+dstr(B,now)+'.');
-    var wa=isWork(A,La),wb=isWork(B,Lb);
-    S.push(wa&&wb?'İkisi de şu an mesaide, hemen görüşebilirsiniz.':wa?na+' şu an mesaide, '+nb+' mesai dışı.':wb?nb+' şu an mesaide, '+na+' mesai dışı.':'İkisi de şu an mesai dışı.');
-    var ov=[];for(var h=0;h<24;h++){var hb=Math.floor((((h*60+d)%1440)+1440)%1440/60);if(h>=9&&h<18&&hb>=9&&hb<18)ov.push(h)}
-    if(!ov.length)S.push('Ortak mesai saati yok: 09:00–18:00 mesaileri hiçbir saatte çakışmıyor. Biri erken kalkıp diğeri geç yatarak görüşebilir.');
-    else{var f=ov[0],n=ov.length;S.push('Ortak mesai: '+na+' saatiyle '+hm(f*60)+'–'+hm((f+n)*60)+' = '+nb+' saatiyle '+hm(f*60+d)+'–'+hm((f+n)*60+d)+' ('+n+' saat).')}
-    S.push('Günün vakti: '+na+' için '+part(La.h).toLowerCase()+', '+nb+' için '+part(Lb.h).toLowerCase()+'.');
-    var sl=function(h){return h<7||h>=23};
-    if(sl(La.h)!==sl(Lb.h))S.push((sl(La.h)?na:nb)+' tarafında insanlar büyük olasılıkla uyuyor, şu an aramak pek nazik olmaz.');
-    var ia=dstInfo(A,now),ib=dstInfo(B,now);
-    if(ia.has||ib.has)S.push('Yaz saati: '+na+' için '+dstTxt(A,now).toLowerCase()+'; '+nb+' için '+dstTxt(B,now).toLowerCase()+'. Bu yüzden aradaki fark yılın bazı haftalarında 1 saat değişebilir.');
-    else S.push('İkisi de yaz saati uygulamıyor, aradaki fark tüm yıl sabit.');
-    var xa=wk(A,La.wd),xb=wk(B,Lb.wd);
-    if(xa||xb)S.push(xa&&xb?'İkisinde de şu an hafta sonu.':(xa?na:nb)+' tarafında şu an hafta sonu, '+(xa?nb:na)+' tarafında hafta içi.');
-  }
-  var ul=document.createElement('ul');
-  S.forEach(function(s){var li=document.createElement('li');li.textContent=s;ul.appendChild(li)});
-  var hd=document.createElement('b');hd.textContent='Yazılı kıyaslama';out.appendChild(hd);out.appendChild(ul);
-}
-$("dt").onchange=setTarget;$("tm").onchange=setTarget;
-$("live").onclick=function(){$("dt").value="";target=null;setTarget()};
-(function(){var n=new Date();$("tm").value=new Intl.DateTimeFormat("en-GB",{timeZone:myTz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(n);$("dt").min=new Intl.DateTimeFormat("en-CA",{timeZone:myTz}).format(n)})();
-renderChips();renderAll();
-setInterval(renderClocks,1000);setInterval(renderStrip,60000);
-
-var PROMPTS={
- meet:"Bu şehirler arasında bir online toplantı için en adil saati öner ve nedenini açıkla. Kimin için zor olduğunu da belirt.",
- culture:"Bu şehirlerin saat dilimi ve çalışma kültürü farklarını (mesai saatleri, hafta sonu günleri, öğle arası, yaz saati uygulaması gibi) kısa ve pratik şekilde anlat.",
- now:"Şu anki yerel saatlere bakarak her şehirde insanların büyük olasılıkla ne yaptığını eğlenceli, tek cümleyle tahmin et."
-};
 async function apiSync(){
-  var st=$("apistat"),ok=0;st.textContent="API’den çekiliyor...";
-  await Promise.all(sel.map(async function(tz){
+  var ok=0;apiState={k:"load"};renderApiStat();
+  await Promise.all(CITIES.map(async function(c){
     try{
-      var r=await fetch("https://worldtimeapi.org/api/timezone/"+tz);
+      var r=await fetch("https://worldtimeapi.org/api/timezone/"+c[3]);
       if(!r.ok)throw new Error("http");
       var j=await r.json();
-      apiData[tz]={off:j.utc_offset,ab:j.abbreviation,dst:j.dst,t:j.datetime.slice(11,19)};ok++;
+      apiData[c[3]]={off:j.utc_offset,ab:j.abbreviation,dst:j.dst,t:j.datetime.slice(11,19)};ok++;
     }catch(e){}
   }));
-  st.textContent=ok?ok+"/"+sel.length+" şehir API’den alındı.":"Saat API’sine ulaşılamadı, yerel hesap kullanılıyor.";
-  renderClocks();
+  apiState=ok?{k:"ok",n:ok,t:CITIES.length}:{k:"fail"};
+  renderApiStat();renderClocks();
 }
 $("apisync").onclick=apiSync;
 
-try{$("key").value=localStorage.getItem("ak")||"";$("model").value=localStorage.getItem("am")||$("model").value}catch(e){}
-$("savekey").onclick=function(){try{localStorage.setItem("ak",$("key").value.trim());localStorage.setItem("am",$("model").value.trim());$("out").textContent="Kaydedildi."}catch(e){$("out").textContent="Tarayıcı kaydetmeye izin vermedi."}};
-$("delkey").onclick=function(){try{localStorage.removeItem("ak")}catch(e){}$("key").value="";$("out").textContent="Anahtar silindi."};
-
-var PROMPTS={
- meet:"Bu şehirler arasında bir online toplantı için en adil saati öner ve nedenini açıkla. Kimin için zor olduğunu da belirt.",
- culture:"Bu şehirlerin saat dilimi ve çalışma kültürü farklarını (mesai saatleri, hafta sonu günleri, öğle arası, yaz saati uygulaması gibi) kısa ve pratik şekilde anlat.",
- now:"Şu anki yerel saatlere bakarak her şehirde insanların büyük olasılıkla ne yaptığını eğlenceli, tek cümleyle tahmin et."
-};
-async function askClaude(prompt,key,model){
-  var r=await fetch("https://api.anthropic.com/v1/messages",{
-    method:"POST",
-    headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:model,max_tokens:700,messages:[{role:"user",content:prompt}]})
+/* Kıyasla */
+function renderTLabel(){
+  var el=$("tlabel");
+  if(!target)el.textContent=T("Tarih seçmezsen şu anki saatler kıyaslanır.","If you don’t pick a date, the current times are compared.");
+  else el.textContent=T("Seçilen an: ","Selected moment: ")+new Intl.DateTimeFormat(LC(),{timeZone:myTz,dateStyle:"full",timeStyle:"short"}).format(target)+T(" (yaz saati farkları dahil)"," (daylight saving differences included)");
+}
+function setTarget(){
+  var dv=$("dt").value,tv=$("tm").value||"12:00";
+  if(!dv)target=null;
+  else{
+    var p=dv.split("-"),q=tv.split(":"),g=Date.UTC(+p[0],p[1]-1,+p[2],+q[0],+q[1]);
+    var t=g-offMin(myTz,new Date(g))*60000;t=g-offMin(myTz,new Date(t))*60000;target=new Date(t);
+  }
+  renderTLabel();renderCompare();
+}
+function fillSelects(){
+  var sa=$("ca"),sb=$("cb"),va=sa.value||myTz,vb=sb.value||(myTz==="America/New_York"?"Europe/London":"America/New_York");
+  [sa,sb].forEach(function(s){s.textContent="";CITIES.forEach(function(c){var o=document.createElement("option");o.value=c[3];o.textContent=cn(c)+" – "+ct(c);s.appendChild(o)})});
+  sa.value=va;sb.value=vb;
+}
+function initCompare(){
+  fillSelects();
+  $("ca").onchange=renderCompare;$("cb").onchange=renderCompare;
+  $("swap").onclick=function(){var t=$("ca").value;$("ca").value=$("cb").value;$("cb").value=t;renderCompare()};
+  $("dt").onchange=setTarget;$("tm").onchange=setTarget;
+  $("live").onclick=function(){$("dt").value="";setTarget()};
+  $("tm").value=new Intl.DateTimeFormat("en-GB",{timeZone:myTz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  $("dt").min=new Intl.DateTimeFormat("en-CA",{timeZone:myTz}).format(new Date());
+}
+function renderCompare(){
+  var now=at(),A=$("ca").value,B=$("cb").value,box=$("cmp");box.textContent="";
+  var La=loc(A,now),Lb=loc(B,now),ca=info(A),cb=info(B),na=cn(ca),nb=cn(cb);
+  [[A,La,ca,"a"],[B,Lb,cb,"b"]].forEach(function(z){
+    var tz=z[0],L=z[1],c=z[2],card=document.createElement("div");card.className="card side"+z[3];
+    add(card,"city",cn(c)+" ("+ct(c)+")");
+    add(card,"big",pad(L.h)+":"+pad(L.m));
+    [[T("Tarih","Date"),dstr(tz,now)],[T("UTC farkı","UTC offset"),fmtOff(L.off)],[T("Günün vakti","Time of day"),pod(L.h)[1]+" "+pod(L.h)[0]],[T("Mesai durumu","Work status"),isWork(tz,L)?T("Mesaide","Working hours"):(wk(tz,L.wd)?T("Mesai dışı (hafta sonu)","Off hours (weekend)"):T("Mesai dışı","Off hours"))],[T("Hafta sonu mu?","Weekend?"),wk(tz,L.wd)?T("Evet","Yes"):T("Hayır, hafta içi","No, weekday")],[T("Yaz saati","Daylight saving"),dstTxt(tz,now)]].forEach(function(r){add(card,"k",r[0]);add(card,"v",r[1])});
+    box.appendChild(card);
   });
+  var S=[],d=Lb.off-La.off,out=$("cmptxt");out.textContent="";
+  if(A===B){S.push(T("Aynı ülkeyi seçtin. Kıyaslamak için farklı bir ülke seç.","You picked the same country. Choose a different one to compare."))}
+  else{
+    S.push(d===0?T(na+" ve "+nb+" aynı saat dilimi farkına sahip, saatler aynı.",na+" and "+nb+" share the same UTC offset, so the times are identical."):T("Saat farkı: "+nb+", "+na+" ile karşılaştırıldığında "+fmtDiff(d)+". "+na+" saatiyle 12:00 olduğunda "+nb+" saatiyle "+hm(720+d)+" olur.","Time difference: "+nb+" is "+fmtDiff(d)+" compared with "+na+". When it is 12:00 in "+na+", it is "+hm(720+d)+" in "+nb+"."));
+    var dd=Lb.day-La.day;
+    if(dd===0)S.push(T("İkisinde de takvim günü aynı: "+dstr(A,now)+".","Both share the same calendar date: "+dstr(A,now)+"."));
+    else S.push(T((dd>0?nb:na)+" tarafında takvim bir gün ileride: "+na+" "+dstr(A,now)+", "+nb+" "+dstr(B,now)+".",(dd>0?nb:na)+" is a calendar day ahead: "+na+" "+dstr(A,now)+", "+nb+" "+dstr(B,now)+"."));
+    var wa=isWork(A,La),wb=isWork(B,Lb);
+    S.push(wa&&wb?T("İkisi de bu anda mesaide, hemen görüşebilirsiniz.","Both are within working hours right now, so you can talk immediately."):wa?T(na+" mesaide, "+nb+" mesai dışı.",na+" is within working hours, "+nb+" is off hours."):wb?T(nb+" mesaide, "+na+" mesai dışı.",nb+" is within working hours, "+na+" is off hours."):T("İkisi de bu anda mesai dışı.","Both are outside working hours right now."));
+    var ov=[];for(var h=0;h<24;h++){var hb=Math.floor((((h*60+d)%1440)+1440)%1440/60);if(h>=9&&h<18&&hb>=9&&hb<18)ov.push(h)}
+    if(!ov.length)S.push(T("Ortak mesai saati yok: 09:00–18:00 mesaileri hiçbir saatte çakışmıyor. Biri erken kalkıp diğeri geç yatarak görüşebilir.","No shared working hours: the 09:00–18:00 workdays never overlap. One side would need to start early or stay up late."));
+    else{var f=ov[0],n=ov.length,r1=hm(f*60)+"–"+hm((f+n)*60),r2=hm(f*60+d)+"–"+hm((f+n)*60+d);S.push(T("Ortak mesai: "+na+" saatiyle "+r1+" = "+nb+" saatiyle "+r2+" ("+n+" saat).","Shared working hours: "+r1+" "+na+" time = "+r2+" "+nb+" time ("+n+" h)."))}
+    S.push(T("Günün vakti: "+na+" için "+pod(La.h)[0].toLowerCase()+", "+nb+" için "+pod(Lb.h)[0].toLowerCase()+".","Time of day: "+na+": "+pod(La.h)[0].toLowerCase()+", "+nb+": "+pod(Lb.h)[0].toLowerCase()+"."));
+    var sl=function(h){return h<7||h>=23};
+    if(sl(La.h)!==sl(Lb.h)){var sn=sl(La.h)?na:nb;S.push(T(sn+" tarafında insanlar büyük olasılıkla uyuyor, şu an aramak pek nazik olmaz.","People in "+sn+" are most likely asleep, so calling now would be impolite."))}
+    var ia=dstInfo(A,now),ib=dstInfo(B,now);
+    if(ia.has||ib.has)S.push(T("Yaz saati: "+na+" için "+dstTxt(A,now).toLowerCase()+"; "+nb+" için "+dstTxt(B,now).toLowerCase()+". Bu yüzden aradaki fark yılın bazı haftalarında 1 saat değişebilir.","Daylight saving: "+na+": "+dstTxt(A,now).toLowerCase()+"; "+nb+": "+dstTxt(B,now).toLowerCase()+". So the difference can change by 1 hour during some weeks of the year."));
+    else S.push(T("İkisi de yaz saati uygulamıyor, aradaki fark tüm yıl sabit.","Neither observes daylight saving, so the difference is constant all year."));
+    var xa=wk(A,La.wd),xb=wk(B,Lb.wd);
+    if(xa||xb)S.push(xa&&xb?T("İkisinde de şu an hafta sonu.","It is the weekend in both right now."):T((xa?na:nb)+" tarafında şu an hafta sonu, "+(xa?nb:na)+" tarafında hafta içi.","It is the weekend in "+(xa?na:nb)+" and a weekday in "+(xa?nb:na)+"."));
+  }
+  var ul=document.createElement("ul");
+  S.forEach(function(s){var li=document.createElement("li");li.textContent=s;ul.appendChild(li)});
+  var hd=document.createElement("b");hd.textContent=T("Yazılı kıyaslama","Written comparison");out.appendChild(hd);out.appendChild(ul);
+}
+
+/* Yapay Zeka */
+function say(t){var o=$("out");o.removeAttribute("data-tr");o.removeAttribute("data-en");o.textContent=t}
+try{$("key").value=localStorage.getItem("ak")||"";$("model").value=localStorage.getItem("am")||$("model").value}catch(e){}
+$("savekey").onclick=function(){try{localStorage.setItem("ak",$("key").value.trim());localStorage.setItem("am",$("model").value.trim());say(T("Kaydedildi.","Saved."))}catch(e){say(T("Tarayıcı kaydetmeye izin vermedi.","The browser did not allow saving."))}};
+$("delkey").onclick=function(){try{localStorage.removeItem("ak")}catch(e){}$("key").value="";say(T("Anahtar silindi.","Key deleted."))};
+function prompts(){return lang==="en"?{
+ meet:"Suggest the fairest time for an online meeting between these countries and explain why. Say for whom it is hard.",
+ culture:"Briefly and practically explain the time zone and work culture differences (working hours, weekend days, lunch break, daylight saving) between these countries.",
+ now:"Looking at the current local times, guess in one fun sentence what people in each country are most likely doing."
+}:{
+ meet:"Bu ülkeler arasında bir online toplantı için en adil saati öner ve nedenini açıkla. Kimin için zor olduğunu da belirt.",
+ culture:"Bu ülkelerin saat dilimi ve çalışma kültürü farklarını (mesai saatleri, hafta sonu günleri, öğle arası, yaz saati uygulaması gibi) kısa ve pratik şekilde anlat.",
+ now:"Şu anki yerel saatlere bakarak her ülkede insanların büyük olasılıkla ne yaptığını eğlenceli, tek cümleyle tahmin et."
+}}
+async function askClaude(prompt,key,model){
+  var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:model,max_tokens:700,messages:[{role:"user",content:prompt}]})});
   var j=await r.json();
   if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
   return j.content.filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n");
 }
 $("ask").onclick=async function(){
-  var btn=$("ask"),out=$("out"),now=at(),key=$("key").value.trim(),model=$("model").value.trim()||"claude-sonnet-5-5";
-  if(!key){out.textContent="Önce Anthropic API anahtarını gir (console.anthropic.com).";return}
-  var mode=$("mode").value,task=mode==="free"?($("q").value.trim()||PROMPTS.meet):PROMPTS[mode];
-  var lines=sel.map(function(tz){var c=info(tz);return c[1]+" ("+tz+"): "+new Intl.DateTimeFormat("tr-TR",{timeZone:tz,weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)+", "+fmtOff(offMin(tz,now))}).join("\n");
+  var btn=$("ask"),now=at(),key=$("key").value.trim(),model=$("model").value.trim()||"claude-sonnet-5-5";
+  if(!key){say(T("Önce Anthropic API anahtarını gir (console.anthropic.com).","Enter your Anthropic API key first (console.anthropic.com)."));return}
+  var mode=$("mode").value,P=prompts(),task=mode==="free"?($("q").value.trim()||P.meet):P[mode];
+  var tzs=[myTz,$("ca").value,$("cb").value].filter(function(t,i,a){return a.indexOf(t)===i});
+  var lines=tzs.map(function(tz){var c=info(tz);return cn(c)+" ("+ct(c)+", "+tz+"): "+new Intl.DateTimeFormat(LC(),{timeZone:tz,weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)+", "+fmtOff(offMin(tz,now))}).join("\n");
   var hist="",dm=task.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
-  if(mode==="free"&&dm){var dt=new Date(Date.UTC(+dm[3],+dm[2]-1,+dm[1],12,0));if(!isNaN(dt.getTime())){hist="\nSorudaki tarihte ("+dm[0]+") gerçek UTC farkları (saat dilimi veritabanından): "+CITIES.map(function(c){return c[1]+" "+fmtOff(offMin(c[3],dt))}).join(", ")}}
-  var sys=mode==="free"?"Sen yardımsever bir asistansın. Kullanıcının sorusunu Türkçe, doğrudan ve net cevapla (en fazla 120 kelime, markdown yok). Soruda tam bir saat belirtilmemişse bunu kısaca söyle, o tarihteki UTC farkını ver ve örnek bir dönüşüm göster (örneğin UTC 12:00 iken orada saat kaç). Verilen gerçek UTC farklarına güven.":"Sen kısa ve net konuşan bir zaman dilimi asistanısın. Türkçe cevap ver, 150 kelimeyi geçme, markdown kullanma.";
-  var prompt=sys+"\nKullanıcının saat dilimi: "+myTz+"\n"+(target?"Şehirler ve seçilen tarihteki yerel saatler (yaz saati dahil):":"Şehirler ve şu anki yerel saatler:")+"\n"+lines+hist+"\n"+(mode==="free"?"Soru: ":"Görev: ")+task;
-  btn.disabled=true;out.textContent="Düşünüyor...";
-  try{out.textContent=await askClaude(prompt,key,model)}
-  catch(e){out.textContent="Hata: "+e.message}
+  if(mode==="free"&&dm){var dt=new Date(Date.UTC(+dm[3],+dm[2]-1,+dm[1],12,0));if(!isNaN(dt.getTime())){hist=T("\nSorudaki tarihte (","\nReal UTC offsets on the date in the question (")+dm[0]+T(") gerçek UTC farkları (saat dilimi veritabanından): ","), from the time zone database: ")+CITIES.map(function(c){return ct(c)+" "+fmtOff(offMin(c[3],dt))}).join(", ")}}
+  var sys=mode==="free"?T("Sen yardımsever bir asistansın. Kullanıcının sorusunu Türkçe, doğrudan ve net cevapla (en fazla 120 kelime, markdown yok). Soruda tam bir saat belirtilmemişse bunu kısaca söyle, o tarihteki UTC farkını ver ve örnek bir dönüşüm göster (örneğin UTC 12:00 iken orada saat kaç). Verilen gerçek UTC farklarına güven.","You are a helpful assistant. Answer the user’s question in English, directly and clearly (at most 120 words, no markdown). If no exact time is given, say so briefly, give the UTC offset on that date, and show an example conversion (for example, when it is 12:00 UTC, what time it is there). Trust the real UTC offsets provided."):T("Sen kısa ve net konuşan bir zaman dilimi asistanısın. Türkçe cevap ver, 150 kelimeyi geçme, markdown kullanma.","You are a concise time-zone assistant. Answer in English, at most 150 words, no markdown.");
+  var prompt=sys+T("\nKullanıcının saat dilimi: ","\nUser’s time zone: ")+myTz+"\n"+(target?T("Ülkeler ve seçilen tarihteki yerel saatler (yaz saati dahil):","Countries and local times on the selected date (including daylight saving):"):T("Ülkeler ve şu anki yerel saatler:","Countries and current local times:"))+"\n"+lines+hist+"\n"+(mode==="free"?T("Soru: ","Question: "):T("Görev: ","Task: "))+task;
+  btn.disabled=true;say(T("Düşünüyor...","Thinking..."));
+  try{say(await askClaude(prompt,key,model))}
+  catch(e){say(T("Hata: ","Error: ")+e.message)}
   btn.disabled=false;
 };
-Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
-  b.onclick=function(){
-    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x===b)});
-    for(var i=1;i<=3;i++)$("p"+i).hidden=(String(i)!==b.dataset.t);
+
+/* Ortak yardımcılar */
+function fillSimple(id){var sl=$(id),v=sl.value||myTz;sl.textContent="";CITIES.forEach(function(c){var o=document.createElement("option");o.value=c[3];o.textContent=cn(c)+" – "+ct(c);sl.appendChild(o)});sl.value=v}
+function hhmmIn(tz,ms){return new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(ms))}
+function todayIn(tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz}).format(new Date())}
+function wallToMs(tz,y,mo,d,h,mi){var g=Date.UTC(y,mo-1,d,h,mi),t=g-offMin(tz,new Date(g))*60000;return g-offMin(tz,new Date(t))*60000}
+function fmtRemain(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return (d?d+T(" gün "," d "):"")+h+T(" sa "," h ")+pad(m)+T(" dk "," min ")+pad(x)+T(" sn"," s")}
+function fmtFull(tz,ms){return new Intl.DateTimeFormat(LC(),{timeZone:tz,dateStyle:"full",timeStyle:"short"}).format(new Date(ms))}
+
+/* Alarm */
+var alarms=lsGet("alarms",[]),ringTimer=null,actx=null;
+function prime(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
+function beep(){try{prime();var o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
+function startRing(a){
+  var c=info(a.tz);
+  $("ring_t").textContent=cn(c)+" · "+a.hm;
+  $("ring_l").textContent=a.label||T("Alarm zamanı geldi","Time’s up");
+  $("ring").hidden=false;
+  clearInterval(ringTimer);beep();ringTimer=setInterval(beep,900);
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification("Alarm",{body:cn(c)+" "+a.hm+(a.label?" – "+a.label:"")})}catch(e){}
+}
+function stopRing(){clearInterval(ringTimer);ringTimer=null;$("ring").hidden=true}
+function amOf(a){return +a.hm.slice(0,2)*60+ +a.hm.slice(3)}
+function alarmSecs(a,now){var L=loc(a.tz,now),s=amOf(a)*60-(L.h*3600+L.m*60+L.s);return s<=0?s+86400:s}
+function checkAlarms(){
+  var now=new Date(),ch=false;
+  alarms.forEach(function(a){
+    if(!a.on)return;
+    var L=loc(a.tz,now),cur=L.h*60+L.m,am=amOf(a);
+    if(cur>=am&&cur-am<=5&&a.last!==L.day){a.last=L.day;if(!a.daily)a.on=false;ch=true;startRing(a)}
+  });
+  if(ch){lsSet("alarms",alarms);renderAlarms()}
+}
+function renderAlarms(){
+  var box=$("al_list");box.textContent="";
+  if(!alarms.length){add(box,"meta",T("Henüz alarm yok. Yukarıdan bir ülke ve saat seçip ekle.","No alarms yet. Pick a country and a time above, then add one."));return}
+  alarms.forEach(function(a){
+    var c=info(a.tz);if(!c)return;
+    var el=document.createElement("div");el.className="alarm"+(a.on?"":" off");
+    var l=add(el,"aleft",""),r=add(el,"aright","");
+    add(l,"atime",a.hm);
+    add(l,"acity",cn(c)+" ("+ct(c)+")"+(a.label?" · "+a.label:""));
+    var m=add(l,"cmeta","");m.dataset.alid=a.id;
+    var b1=document.createElement("button");b1.className="go";b1.textContent=a.on?T("Kapat","Turn off"):T("Aç","Turn on");
+    b1.onclick=function(){a.on=!a.on;if(a.on){var L=loc(a.tz,new Date());a.last=(L.h*60+L.m>=amOf(a))?L.day:0}lsSet("alarms",alarms);renderAlarms()};
+    var b2=document.createElement("button");b2.className="go";b2.textContent=T("Sil","Delete");
+    b2.onclick=function(){alarms=alarms.filter(function(x){return x.id!==a.id});lsSet("alarms",alarms);renderAlarms()};
+    r.appendChild(b1);r.appendChild(b2);box.appendChild(el);
+  });
+  tickAlarms();
+}
+function tickAlarms(){
+  var now=new Date();
+  Array.prototype.forEach.call($("al_list").querySelectorAll("[data-alid]"),function(m){
+    var a=alarms.filter(function(x){return String(x.id)===m.dataset.alid})[0];if(!a)return;
+    var kind=a.daily?T("Her gün","Daily"):T("Tek seferlik","One time"),sec=alarmSecs(a,now);
+    m.textContent=(a.on?T("Kalan: ","Remaining: ")+fmtRemain(sec)+" · "+T("senin saatinle ","your time ")+hhmmIn(myTz,now.getTime()+sec*1000):T("Kapalı","Off"))+" · "+kind;
+  });
+}
+
+/* Geri sayım */
+var cds=lsGet("cds",[]);
+function unitLbl(u){return {d:T("Gün","Days"),h:T("Saat","Hours"),m:T("Dakika","Minutes"),s:T("Saniye","Seconds")}[u]}
+function renderCounts(){
+  var box=$("ct_list");box.textContent="";
+  if(!cds.length){add(box,"meta",T("Henüz geri sayım yok. “Yeni yıl geri sayımı” düğmesiyle başla.","No countdowns yet. Start with the “New Year countdown” button."));return}
+  cds.forEach(function(k){
+    var c=info(k.tz);if(!c)return;
+    var el=document.createElement("div");el.className="clock day";el.dataset.cdid=k.id;
+    add(el,"cname",k.ny?T("Yeni yıl ","New Year ")+k.ny:(k.label||T("Hedef","Target")));
+    add(el,"ccity",cn(c)+" ("+ct(c)+"): "+fmtFull(k.tz,k.ms));
+    var row=add(el,"cdrow","");
+    ["d","h","m","s"].forEach(function(u){var b=add(row,"cdbox",""),n=add(b,"cdnum","0");n.dataset.u=u;add(b,"cdlbl",unitLbl(u))});
+    add(el,"cdone",T("Süre doldu","Time is up"));
+    add(el,"cmeta",T("Senin saatinle: ","In your time: ")+fmtFull(myTz,k.ms));
+    var x=document.createElement("button");x.className="rmbtn";x.textContent=T("Sil","Delete");
+    x.onclick=function(){cds=cds.filter(function(z){return z.id!==k.id});lsSet("cds",cds);renderCounts()};
+    el.appendChild(x);box.appendChild(el);
+  });
+  tickCounts();
+}
+function tickCounts(){
+  Array.prototype.forEach.call($("ct_list").querySelectorAll("[data-cdid]"),function(el){
+    var k=cds.filter(function(z){return String(z.id)===el.dataset.cdid})[0];if(!k)return;
+    var s=Math.floor((k.ms-Date.now())/1000),done=s<=0;if(done)s=0;
+    var v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+    Array.prototype.forEach.call(el.querySelectorAll(".cdnum"),function(n){n.textContent=n.dataset.u==="d"?String(v.d):pad(v[n.dataset.u])});
+    el.classList.toggle("done",done);
+  });
+}
+
+/* Gün doğumu ve batımı */
+var sunApi={},sunState=null;
+function sunCalc(lat,lng,y,m,d,rise){
+  var rad=Math.PI/180,N1=Math.floor(275*m/9),N2=Math.floor((m+9)/12),N3=1+Math.floor((y-4*Math.floor(y/4)+2)/3),N=N1-N2*N3+d-30;
+  var lngH=lng/15,t=N+((rise?6:18)-lngH)/24,M=0.9856*t-3.289;
+  var L=M+1.916*Math.sin(M*rad)+0.020*Math.sin(2*M*rad)+282.634;L=(L%360+360)%360;
+  var RA=Math.atan(0.91764*Math.tan(L*rad))/rad;RA=(RA%360+360)%360;
+  RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;
+  var sinDec=0.39782*Math.sin(L*rad),cosDec=Math.cos(Math.asin(sinDec));
+  var cosH=(Math.cos(90.833*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+  if(cosH>1||cosH<-1)return null;
+  var H=(rise?360-Math.acos(cosH)/rad:Math.acos(cosH)/rad)/15,Tm=H+RA-0.06571*t-6.622,UT=((Tm-lngH)%24+24)%24;
+  var base=Date.UTC(y,m-1,d),ms=base+UT*3600000,lmt=ms+lngH*3600000-base;
+  if(lmt<0)ms+=86400000;else if(lmt>=86400000)ms-=86400000;
+  return ms;
+}
+function renderSunStat(){
+  var a=sunState;
+  $("sn_stat").textContent=!a?T("Değerler yerel hesapla gösteriliyor. API ile doğrulamak için düğmeye bas.","Values are calculated locally. Press the button to verify with the API."):a==="load"?T("API’den çekiliyor...","Fetching from the API..."):a==="ok"?T("API verisi gösteriliyor.","Showing API data."):T("API’ye ulaşılamadı, yerel hesap gösteriliyor.","Could not reach the API, showing local calculation.");
+}
+function renderSun(){
+  var ds=$("sn_d").value,g=$("sn_grid");if(!ds)return;g.textContent="";
+  var p=ds.split("-"),y=+p[0],m=+p[1],d=+p[2],lm=function(tz,ms){var s=hhmmIn(tz,ms);return +s.slice(0,2)*60+ +s.slice(3)};
+  CITIES.forEach(function(c){
+    if(c[6]==null)return;
+    var tz=c[3],ap=sunApi[tz+ds],rise=ap?ap.rise:sunCalc(c[6],c[7],y,m,d,true),set=ap?ap.set:sunCalc(c[6],c[7],y,m,d,false);
+    var el=document.createElement("div");el.className="clock day";
+    var top=add(el,"ctop",""),pill=document.createElement("span");pill.className="pill";pill.textContent=c[2];top.appendChild(pill);
+    var nm=document.createElement("span");nm.className="cname";nm.textContent=cn(c);top.appendChild(nm);
+    add(el,"ccity",ct(c));
+    if(rise==null||set==null){add(el,"cmeta",T("Bu tarihte gün doğumu veya batımı yok.","No sunrise or sunset on this date."));g.appendChild(el);return}
+    var row=add(el,"sunrow",""),tm=Math.round((set-rise)/60000);
+    [[T("Gün doğumu","Sunrise"),hhmmIn(tz,rise)],[T("Gün batımı","Sunset"),hhmmIn(tz,set)],[T("Gün uzunluğu","Day length"),Math.floor(tm/60)+T(" sa "," h ")+pad(tm%60)+T(" dk"," min")]].forEach(function(r){var cell=add(row,"",""),k=add(cell,"k",r[0]);add(cell,"v",r[1])});
+    var bar=add(el,"sunbar",""),a=lm(tz,rise)/14.4,b=lm(tz,set)/14.4;
+    if(b>a){var dy=document.createElement("span");dy.className="sunday";dy.style.left=a+"%";dy.style.width=(b-a)+"%";bar.appendChild(dy)}
+    if(todayIn(tz)===ds){var nw=document.createElement("span");nw.className="sunnow";nw.style.left=(lm(tz,Date.now())/14.4)+"%";bar.appendChild(nw)}
+    add(el,"cmeta",T("Saatler ülkenin yerel saatidir · Kaynak: ","Times are local to the country · Source: ")+(ap?"API":T("yerel hesap","local calculation")));
+    g.appendChild(el);
+  });
+}
+async function sunSync(){
+  var ds=$("sn_d").value;if(!ds)return;
+  sunState="load";renderSunStat();var ok=0;
+  await Promise.all(CITIES.map(async function(c){
+    if(c[6]==null)return;
+    try{
+      var r=await fetch("https://api.sunrise-sunset.org/json?lat="+c[6]+"&lng="+c[7]+"&date="+ds+"&formatted=0");
+      if(!r.ok)throw new Error("http");
+      var j=await r.json();if(j.status!=="OK")throw new Error("status");
+      sunApi[c[3]+ds]={rise:Date.parse(j.results.sunrise),set:Date.parse(j.results.sunset)};ok++;
+    }catch(e){}
+  }));
+  sunState=ok?"ok":"fail";renderSunStat();renderSun();
+}
+
+function initNew(){
+  ["al_c","fv_c","ct_c"].forEach(fillSimple);
+  var td=todayIn(myTz);
+  $("sn_d").value=td;$("ct_d").min=td;
+  $("al_add").onclick=function(){
+    var tz=$("al_c").value,hm=$("al_t").value;if(!hm)return;
+    var L=loc(tz,new Date()),a={id:Date.now(),tz:tz,hm:hm,label:$("al_l").value.trim(),daily:$("al_d").checked,on:true,last:0};
+    a.last=(L.h*60+L.m>=amOf(a))?L.day:0;
+    alarms.push(a);lsSet("alarms",alarms);$("al_l").value="";prime();
+    try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
+    renderAlarms();
   };
-});
+  $("ring_x").onclick=stopRing;
+  $("fv_add").onclick=function(){var tz=$("fv_c").value;if(favs.indexOf(tz)<0){favs.push(tz);lsSet("favs",favs)}renderFav()};
+  $("sn_d").onchange=function(){sunState=null;renderSunStat();renderSun()};
+  $("sn_today").onclick=function(){$("sn_d").value=todayIn(myTz);sunState=null;renderSunStat();renderSun()};
+  $("sn_api").onclick=sunSync;
+  $("ct_add").onclick=function(){
+    var tz=$("ct_c").value,d=$("ct_d").value,t=$("ct_t").value||"00:00",msg=$("ct_msg");
+    if(!d){msg.textContent=T("Önce bir tarih seç.","Pick a date first.");return}
+    var p=d.split("-"),q=t.split(":"),ms=wallToMs(tz,+p[0],+p[1],+p[2],+q[0],+q[1]);
+    if(ms<=Date.now()){msg.textContent=T("Bu an geçmişte kaldı. İleri bir tarih seç.","That moment is in the past. Pick a later date.");return}
+    msg.textContent="";cds.push({id:Date.now(),tz:tz,label:$("ct_l").value.trim(),ms:ms});lsSet("cds",cds);$("ct_l").value="";renderCounts();
+  };
+  $("ct_ny").onclick=function(){
+    var tz=$("ct_c").value,yr=+new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric"}).format(new Date());
+    $("ct_msg").textContent="";cds.push({id:Date.now(),tz:tz,ny:yr+1,ms:wallToMs(tz,yr+1,1,1,0,0)});lsSet("cds",cds);renderCounts();
+  };
+}
+
+/* Dil */
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.title=T("Dijital Dünya Saati","Digital World Clock");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tr]"),function(el){var v=el.getAttribute("data-"+l);if(v!==null)el.textContent=v});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tr-ph]"),function(el){el.placeholder=el.getAttribute("data-"+l+"-ph")});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tr-aria]"),function(el){el.setAttribute("aria-label",el.getAttribute("data-"+l+"-aria"))});
+  Array.prototype.forEach.call(document.querySelectorAll("#langbtn span"),function(s){s.classList.toggle("on",s.dataset.l===l)});
+  fillSelects();["al_c","fv_c","ct_c"].forEach(fillSimple);renderApiStat();renderTLabel();renderSunStat();renderCompare();
+  renderAlarms();renderFav();renderSun();renderCounts();
+  if(cur==="saatler")renderClocks();
+}
+$("langbtn").onclick=function(){setLang(lang==="tr"?"en":"tr")};
+
+setTimeout(function(){var sp=document.querySelector(".intro-splash");if(sp)sp.remove()},4000);
+initCompare();
+initNew();
+setLang(lang);
+show(location.hash.slice(1)||"menu");
 </script>
 </body>
 </html>
