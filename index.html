@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14110e">
 <title>Dijital Dünya Saati</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +29,7 @@ h1{font-size:clamp(2rem,6vw,3.2rem);margin:6px 0}
 .back{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;display:grid;place-items:center}
 .back:hover{border-color:var(--ac)}
 .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px}
 .clock{border:1px solid var(--bd);border-radius:22px;padding:22px;background:var(--card)}
 .am{background:linear-gradient(135deg,rgba(255,170,70,.22),var(--card))}
 .day{background:linear-gradient(135deg,rgba(70,160,255,.22),var(--card))}
@@ -156,6 +157,55 @@ html[data-theme="light"] .sunnow{background:#2a2118}
 @keyframes flipin{0%{transform:rotateX(-70deg);opacity:.5}100%{transform:rotateX(0);opacity:1}}
 .fdate{margin-top:12px;color:var(--mut);font-size:1.05rem}
 html[data-theme="light"] .ft::after{background:rgba(0,0,0,.25)}
+/* Mobil uyum */
+body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+button,select,input{touch-action:manipulation}
+.dt label{min-width:0}
+.dt select,.dt input[type="date"],.dt input[type="time"]{max-width:100%}
+@media (max-width:640px){
+  main{padding:64px 12px 40px}
+  .ctrls{position:absolute;top:12px;right:12px}
+  .themebtn{width:46px}
+  .langbtn span{padding:10px 14px}
+  .hero{margin-top:18px}
+  .menu{margin-top:18px}
+  .mbtn{padding:16px 18px}
+  .mbtn b{font-size:1.7rem}
+  .mbtn small{font-size:.9rem}
+  .top{padding-right:118px;margin-bottom:14px;min-height:46px}
+  .top h2{font-size:1.9rem;line-height:1.05}
+  .dt{gap:10px}
+  .dt label{flex:1 1 140px}
+  .dt select,.dt input{width:100%}
+  .dt button.go{flex:1 1 auto;padding:11px 14px}
+  .dt .meta{flex:1 1 100%}
+  .bar{gap:8px}
+  .bar .go{flex:1 1 auto}
+  .clock,.cmp .card{padding:16px}
+  .cmp{gap:8px}
+  .cmp .card{padding:12px}
+  .cmp .v{font-size:.85rem}
+  .big{font-size:2.4rem}
+  .ctime{font-size:3rem}
+  .sunrow{gap:6px}
+  .sunrow .v{font-size:.92rem}
+  .ai select,.ai input,.ai .go{flex:1 1 100%;width:100%}
+  #q{min-width:0}
+  .alarm{padding:14px 16px}
+  .atime{font-size:2.6rem}
+  .aright{width:100%}
+  .aright .go{flex:1}
+  .cdnum{font-size:1.9rem}
+  .ringbox{padding:26px 22px;width:88vw}
+  .ringh{font-size:2.8rem}
+  .flip{margin-top:18px}
+  .fdate{font-size:.95rem}
+  .sum{padding:12px}
+}
+@media (max-width:360px){
+  .top{padding-right:0;padding-top:52px}
+  .frow{font-size:2.3rem}
+}
 </style>
 </head>
 <body>
