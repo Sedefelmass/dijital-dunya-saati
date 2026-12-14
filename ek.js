@@ -7,7 +7,7 @@
 
 /* ====== EKİP KÜNYESİ: BURAYI KENDİ BİLGİLERİNLE DOLDUR (grup varsa her üye için bir satır ekle) ====== */
 var TEAM=[
-  {ad:"AD",soyad:"SOYAD",bolum:"BÖLÜM ADI",rol:{tr:"Tasarım, kodlama, sunucu (Worker) ve veritabanı",en:"Design, coding, server (Worker) and database"}}
+  {ad:"Sedef",soyad:"Elmas",bolum:"Ön-Yüz Yazılım Geliştirme",rol:{tr:"Tasarım, kodlama, sunucu (Worker) ve veritabanı",en:"Design, coding, server (Worker) and database"}}
 ];
 /* ================================================================================================= */
 
@@ -192,8 +192,8 @@ function renderAbout(){
   var tm=el(b,"div",null,"team");
   TEAM.forEach(function(m){
     var c=el(tm,"div",null,"tcard");
-    el(c,"div",m.ad+"Sedef "+m.soyad,"Elmas");
-    el(c,"div",T("Bölüm:Ön-Yüz Yazılım Geliştirme ","Department: ")+m.bolum,"cmeta");
+      el(c,"div",m.ad+" "+m.soyad,"city");
+    el(c,"div",T("Bölüm: ","Department: ")+m.bolum,"cmeta");
     el(c,"div",T("Sorumluluk: ","Responsibility: ")+(m.rol?m.rol[lang==="en"?"en":"tr"]:""),"cmeta");
   });
   el(b,"h3",T("Teknik yapı","Technical structure"));
