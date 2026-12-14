@@ -278,5 +278,16 @@ $("pl_date").value=todayIn(myTz);
 sel.unshift(myTz);sel=sel.slice(0,3);
 window.setLang(lang);
 window.show(location.hash.slice(1)||"menu");
+var mDeck=mbtn("sunum");
+mDeck.onclick=function(){window.open("sunum.pdf","_blank")};
+nav.insertBefore(mDeck,mAbout);
+function renderDeck(){
+  mDeck.querySelector("b").textContent=T("Sunum","Presentation");
+  mDeck.querySelector("small").textContent=T("Proje sunumunu aç (PDF)","Open the project presentation (PDF)");
+}
+var _sl2=window.setLang;
+window.setLang=function(l){_sl2(l);renderDeck()};
+renderDeck();
+ 
 loadPlan();
 })();
