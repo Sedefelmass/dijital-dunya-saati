@@ -291,6 +291,46 @@ function renderDeck(){fa.textContent=T("Proje sunumu","Project presentation")}
 var _sl2=window.setLang;
 window.setLang=function(l){_sl2(l);renderDeck()};
 renderDeck();
- 
+ /* ---------- Kayıtlı toplantılar listesi ---------- */
+var plans=lsGet("plans",[]);
+var sv=document.createElement("div");sv.id="pl_saved";sv.style.marginTop="26px";
+document.getElementById("toplanti").appendChild(sv);
+
+function addPlan(id){
+  var e={id:id,title:$("pl_title").value.trim(),date:$("pl_date").value,tzs:sel.slice()};
+  plans=[e].concat(plans.filter(function(x){return x.id!==id})).slice(0,20);
+  lsSet("plans",plans);renderSaved();
+}
+function openPlan(p){
+  var tz=(p.tzs||[]).filter(function(z){return info(z)});
+  if(tz.length>=2)sel=tz.slice(0,5);
+  $("pl_title").value=p.title||"";$("pl_date").value=p.date;
+  $("pl_url").value=location.origin+location.pathname+"?plan="+p.id+"#toplanti";
+  $("pl_link").hidden=false;$("pl_msg").textContent="";
+  renderChips();renderPlan();window.scrollTo(0,0);
+}
+function renderSaved(){
+  sv.textContent="";
+  var h=el(sv,"h3",T("Kayıtlı toplantılar","Saved meetings"));
+  h.style.cssText="font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.07em;font-size:1.6rem;margin:0 0 10px";
+  if(!plans.length){el(sv,"p",T("Henüz kayıtlı toplantı yok. Yukarıdan bir plan kaydedince burada görünür.","No saved meetings yet. Save a plan above and it will appear here."),"meta");return}
+  plans.forEach(function(p){
+    var row=el(sv,"div",null,"alarm"),l=el(row,"div",null,"aleft"),r=el(row,"div",null,"aright");
+    el(l,"div",p.title||T("Başlıksız toplantı","Untitled meeting"),"acity");
+    el(l,"div",p.date+" · "+(p.tzs||[]).map(function(z){var c=info(z);return c?cn(c):z}).join(", "),"cmeta");
+    var o=el(r,"button",T("Aç","Open"),"go");o.type="button";o.onclick=function(){openPlan(p)};
+    var d=el(r,"button",T("Listeden kaldır","Remove"),"go");d.type="button";
+    d.onclick=function(){plans=plans.filter(function(x){return x.id!==p.id});lsSet("plans",plans);renderSaved()};
+  });
+}
+var _save=$("pl_save").onclick;
+$("pl_save").onclick=async function(){
+  await _save.call(this);
+  var m=$("pl_url").value.match(/[?&]plan=([a-z0-9]+)/);
+  if(m&&!$("pl_link").hidden)addPlan(m[1]);
+};
+var _sl3=window.setLang;
+window.setLang=function(l){_sl3(l);renderSaved()};
+renderSaved();
 loadPlan();
 })();
